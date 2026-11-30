@@ -58,7 +58,8 @@ Heros: `--hero-top` = alto del header + 48 px (32 en móvil); `--hero-bottom` = 
 - `SectionHeading`: antetítulo + titular + entrada. Es el único lugar donde se arma esa terna. `layout="split"` pone la entrada a la derecha del titular en escritorio (encabezado editorial).
 - `HeroFoto`: panel oscuro con foto o video. Degradados y velos siempre en negro/gris, nunca azul.
   - `disposicion="completa"`: **hero del inicio**. Foto (o video) a todo el ancho y alto de la pantalla, bajo el header transparente, con degradado negro abajo a la izquierda para el texto. Titular abajo a la izquierda, entrada y botones a la derecha. Video en `public/video/hero-inicio.mp4` (ruta en `HERO_INICIO`, `lib/grupo.ts`); mientras no exista se ve la foto.
-  - `disposicion="dividida"` (por defecto): heros de unidad. Texto en bloque negro sólido y foto limpia a la derecha (40 % del ancho, a sangre, debajo del header); en ≤1080 la foto pasa abajo.
+  - Heros de unidad: también `completa`, pero se distinguen del inicio por la composición: ruta «Unidades / nombre» arriba, un solo bloque de texto a la izquierda abierto por una línea fina blanca (`.hf-hero-unidad`), antetítulo con el frente y titular `t-h1` (el inicio usa `t-display` y reparte titular y entrada en dos columnas).
+  - `disposicion="dividida"` (por defecto, hoy sin uso): texto en bloque negro sólido y foto limpia a la derecha.
   - `disposicion="fondo"`: banda del último CTA, foto detrás con velo negro.
 - **Header**: transparente sobre el hero (logo y menú en blanco); al hacer scroll pasa a barra blanca.
 - `UnidadCard`: tarjeta de unidad con foto (`completa` / `compacta`).
@@ -77,8 +78,8 @@ Heros: `--hero-top` = alto del header + 48 px (32 en móvil); `--hero-bottom` = 
 
 Sólo el azul ALFRA como color; el resto es blanco, gris y negro.
 
-- **Azul de marca `#2563EB`** (`--brand-700`): botones (también sobre fondos oscuros), enlaces, antetítulos y el destacado de los titulares sobre fondo claro. Hover `--brand-800` (`#1D4ED8`).
-- **Negro y grises** (`--neutral-*`, sin tinte azul): paneles oscuros (heros de unidad, pilares, cierre, pie) en `--neutral-950` `#0B0B0B` / `--neutral-900` `#151515`; página `--neutral-50` `#F7F7F6`, alterno `--neutral-100` `#EFEFEE`, líneas `--neutral-200`, texto `--neutral-800`. Degradados y velos siempre en negro/gris.
+- **Azul de marca `#2563EB`** (`--brand-700`): fondo del pie de página (texto en blanco con opacidad), botones (también sobre fondos oscuros), enlaces, antetítulos y el destacado de los titulares sobre fondo claro. Hover `--brand-800` (`#1D4ED8`).
+- **Negro y grises** (`--neutral-*`, sin tinte azul): paneles oscuros (pilares, cierre) en `--neutral-950` `#0B0B0B` / `--neutral-900` `#151515`; página `--neutral-50` `#F7F7F6`, alterno `--neutral-100` `#EFEFEE`, líneas `--neutral-200`, texto `--neutral-800`. Degradados y velos siempre en negro/gris.
 - **Verde `#AFE517`**: sólo en la escuadra del logotipo. No es token del sitio.
 - **Titulares a dos tiempos**: «parte fina | parte destacada» (ver `dosPesos` en `lib/tipografia.tsx` y `.t-dos-pesos`). La segunda parte va en su propia línea, en itálica de Cormorant y en `--c-destacado`: azul sobre claro, blanco sobre oscuro.
 

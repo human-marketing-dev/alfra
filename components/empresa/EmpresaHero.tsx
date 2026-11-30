@@ -1,7 +1,8 @@
 /* Página de unidad — hero.
-   Breve a propósito: regreso a las unidades, nombre, titular, entrada y
-   llamadas a la acción. El frente del sector ya lo dicen la tarjeta y el
-   menú; la foto de la unidad va de fondo. */
+   Foto a pantalla completa, como el inicio, pero con composición propia:
+   ruta «Unidades / nombre» arriba y un solo bloque de texto a la
+   izquierda, abierto por una línea fina, con titular t-h1 (el inicio usa
+   t-display y reparte titular y entrada en dos columnas). */
 import React from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
@@ -11,26 +12,21 @@ import { conCursivas, dosPesos } from "@/lib/tipografia";
 
 export function EmpresaHero({ empresa }: { empresa: Empresa }) {
   return (
-    <HeroFoto foto={empresa.heroImagen} bajoHeader priority>
-      <div className="hf-container hf-hero-pantalla" style={{ paddingTop: "var(--hero-top)", paddingBottom: "var(--hero-bottom)" }}>
-        <Link
-          href="/#unidades"
-          className="t-label"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "8px",
-            marginBottom: "auto",
-            paddingBottom: "var(--gap-stack)",
-            textDecoration: "none",
-          }}
-        >
-          Volver a las unidades
-        </Link>
+    <HeroFoto disposicion="completa" foto={empresa.heroImagen} bajoHeader priority>
+      <div
+        className="hf-container hf-hero-pantalla"
+        style={{ paddingTop: "var(--hero-top)", paddingBottom: "var(--hero-bottom)" }}
+      >
+        {/* Ruta arriba: dice en qué unidad estás y regresa a todas. */}
+        <nav aria-label="Ruta" className="t-label hf-hero-ruta">
+          <Link href="/#unidades">Unidades</Link>
+          <span aria-hidden>/</span>
+          <span aria-current="page">{empresa.nombre}</span>
+        </nav>
 
-        <div className="hf-enter hf-hero-texto">
+        <div className="hf-enter hf-hero-texto hf-hero-unidad">
           <p className="t-eyebrow" style={{ marginBottom: "var(--gap-stack)" }}>
-            {empresa.nombre}
+            {empresa.frente}
           </p>
 
           {empresa.titular && <h1 className="t-h1 t-dos-pesos">{dosPesos(empresa.titular)}</h1>}
@@ -50,7 +46,7 @@ export function EmpresaHero({ empresa }: { empresa: Empresa }) {
                 variant="ghost"
                 size="lg"
                 href="#servicios"
-                style={{ color: "var(--neutral-0)", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.4)" }}
+                style={{ color: "var(--neutral-0)", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.5)" }}
               >
                 Qué resuelve
               </Button>

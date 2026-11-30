@@ -1,4 +1,4 @@
-/* Pie de página — bloque 06 de la landing: boilerplate, accesos directos
+/* Pie de página en azul ALFRA — bloque 06 de la landing: boilerplate, accesos directos
    a las unidades de negocio y contacto. Los datos de contacto que siguen
    por confirmar (lib/grupo.ts) simplemente no se renderizan. */
 import React from "react";
@@ -18,15 +18,19 @@ export function SiteFooter() {
     <footer
       className="is-dark"
       style={{
-        background: "var(--neutral-900)",
+        background: "var(--brand-700)",
         color: "var(--text-on-dark)",
+        // Sobre azul, los grises se ven sucios: todo va en blanco con opacidad.
+        ["--c-muted" as string]: "rgba(255,255,255,0.8)",
+        ["--c-body" as string]: "rgba(255,255,255,0.9)",
+        ["--c-line" as string]: "rgba(255,255,255,0.28)",
         paddingBlock: "var(--space-10) var(--space-6)",
       }}
     >
       <div className="hf-container">
         <div
           className="hf-grid-2"
-          style={{ paddingBottom: "var(--space-9)", borderBottom: "1px solid var(--border-on-dark)", alignItems: "start" }}
+          style={{ paddingBottom: "var(--space-9)", borderBottom: "1px solid var(--c-line)", alignItems: "start" }}
         >
           <div>
             <Logo marca="alfra" fondo="oscuro" alto={40} style={{ marginBottom: "var(--space-5)" }} />
@@ -81,7 +85,7 @@ export function SiteFooter() {
             gap: "var(--space-4)",
           }}
         >
-          <span className="t-label" style={{ letterSpacing: "0.08em", color: "rgba(255,255,255,0.45)" }}>
+          <span className="t-label" style={{ letterSpacing: "0.08em", color: "rgba(255,255,255,0.7)" }}>
             © {new Date().getFullYear()} {GRUPO.nombre}
           </span>
           <nav aria-label="Legal" style={{ display: "flex", gap: "var(--gap-stack)", flexWrap: "wrap" }}>
