@@ -26,7 +26,7 @@ export function EmpresaHero({ empresa }: { empresa: Empresa }) {
         </nav>
 
         <div className="hf-enter hf-hero-texto hf-hero-unidad">
-          <p className="t-eyebrow" style={{ marginBottom: "var(--gap-stack)" }}>
+          <p className="t-eyebrow" style={{ marginBottom: "var(--gap-eyebrow)" }}>
             {empresa.frente}
           </p>
 
@@ -39,16 +39,11 @@ export function EmpresaHero({ empresa }: { empresa: Empresa }) {
           )}
 
           <div style={{ display: "flex", gap: "var(--space-3)", flexWrap: "wrap", marginTop: "var(--gap-actions)" }}>
-            <Button variant="primary" size="lg" href="/contacto">
+            <Button variant="primary" href="/contacto">
               Solicita información
             </Button>
             {empresa.servicios.length > 0 && (
-              <Button
-                variant="ghost"
-                size="lg"
-                href="#servicios"
-                style={{ color: "var(--neutral-0)", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.5)" }}
-              >
+              <Button variant="secondary" href="#servicios">
                 Qué resuelve
               </Button>
             )}

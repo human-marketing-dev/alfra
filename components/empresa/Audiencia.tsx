@@ -21,7 +21,7 @@ export function Audiencia({ empresa }: { empresa: Empresa }) {
           <SectionHeading eyebrow="A quién sirve" title={promesa} maxWidth="620px" />
           <div style={{ display: "flex", flexDirection: "column", gap: "var(--gap-stack)", marginTop: "var(--gap-block)" }}>
             {quien && (
-              <div style={{ paddingLeft: "var(--space-5)", borderLeft: "2px solid var(--brand-400)" }}>
+              <div style={{ paddingLeft: "var(--space-5)", borderLeft: "2px solid var(--brand-700)" }}>
                 <div className="t-label" style={{ marginBottom: "var(--space-2)" }}>
                   Quién es
                 </div>
@@ -29,7 +29,7 @@ export function Audiencia({ empresa }: { empresa: Empresa }) {
               </div>
             )}
             {busca && (
-              <div style={{ paddingLeft: "var(--space-5)", borderLeft: "2px solid var(--brand-400)" }}>
+              <div style={{ paddingLeft: "var(--space-5)", borderLeft: "2px solid var(--brand-700)" }}>
                 <div className="t-label" style={{ marginBottom: "var(--space-2)" }}>
                   Qué busca
                 </div>
@@ -45,9 +45,7 @@ export function Audiencia({ empresa }: { empresa: Empresa }) {
               style={{
                 position: "relative",
                 aspectRatio: "4 / 3",
-                borderRadius: "var(--radius-md)",
                 overflow: "hidden",
-                boxShadow: "var(--shadow-md)",
               }}
             >
               <Image
@@ -63,15 +61,12 @@ export function Audiencia({ empresa }: { empresa: Empresa }) {
 
           {(empresa.modeloReferencia || empresa.pruebas.length > 0) && (
             <div
-              className={foto ? "hf-audiencia-panel" : undefined}
+              className={foto ? "hf-flotante hf-audiencia-panel" : "hf-panel"}
               style={{
                 position: foto ? "absolute" : "static",
                 left: "var(--space-6)",
                 right: "var(--space-6)",
                 bottom: 0,
-                background: "var(--surface)",
-                boxShadow: "inset 0 0 0 1px var(--border-hair), var(--shadow-lg)",
-                borderRadius: "var(--radius-sm)",
                 padding: "var(--pad-card)",
               }}
             >

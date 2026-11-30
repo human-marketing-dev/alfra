@@ -4,12 +4,10 @@
    solicitud, la clasifica por frente del sector y de ahí sale la
    conexión con la unidad que la ejecuta. */
 import type { Metadata } from "next";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { HeroFoto } from "@/components/site/HeroFoto";
+import { EncabezadoPagina } from "@/components/site/EncabezadoPagina";
 import { Formulario } from "@/components/contacto/Formulario";
 import { DatosDirectos } from "@/components/contacto/DatosDirectos";
 import { OtrasEmpresas } from "@/components/empresa/OtrasEmpresas";
-import { empresaPorSlug } from "@/lib/empresas";
 
 export const metadata: Metadata = {
   title: "Contacto",
@@ -21,22 +19,12 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <HeroFoto foto={empresaPorSlug("alfra-asesores-inmobiliarios")?.heroImagen} bajoHeader priority>
-        <div className="hf-container" style={{ paddingTop: "var(--hero-top)", paddingBottom: "var(--hero-bottom)" }}>
-          <div className="hf-enter hf-hero-texto">
-            <Eyebrow style={{ marginBottom: "var(--gap-eyebrow)" }}>
-              Contacto
-            </Eyebrow>
-            <h1 className="t-h1 t-dos-pesos">
-              Solicita <strong>información.</strong>
-            </h1>
-            <p className="t-lead measure" style={{ marginTop: "var(--gap-title)" }}>
-              Cuéntanos qué proyecto tienes en mente y te conectamos con la unidad del grupo que lo resuelve. Si todavía
-              no sabes por dónde entrar, escríbenos igual: para eso está el grupo completo.
-            </p>
-          </div>
-        </div>
-      </HeroFoto>
+      <EncabezadoPagina eyebrow="Contacto" titulo="Solicita | información.">
+        <p className="t-lead measure">
+          Cuéntanos qué proyecto tienes en mente y te conectamos con la unidad del grupo que lo resuelve. Si todavía no
+          sabes por dónde entrar, escríbenos igual: para eso está el grupo completo.
+        </p>
+      </EncabezadoPagina>
 
       <section className="hf-section" style={{ background: "var(--bg-page)" }}>
         <div className="hf-container hf-grid-2" style={{ alignItems: "start" }}>

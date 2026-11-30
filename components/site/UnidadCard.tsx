@@ -14,7 +14,7 @@ export function UnidadCard({ empresa, variante = "completa" }: { empresa: Empres
   const foto = empresa.heroImagen;
 
   return (
-    <Link href={`/unidades/${empresa.slug}`} className="hf-card hf-zoom">
+    <Link href={`/unidades/${empresa.slug}`} className="hf-card">
       <div
         style={{
           position: "relative",
@@ -51,16 +51,7 @@ export function UnidadCard({ empresa, variante = "completa" }: { empresa: Empres
             {conCursivas(empresa.tarjeta)}
           </p>
         )}
-        <span
-          className="t-label"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "8px",
-            marginTop: compacta ? "var(--space-2)" : "var(--space-4)",
-            color: "var(--text-brand)",
-          }}
-        >
+        <span className="hf-enlace" style={{ marginTop: "var(--gap-stack)" }}>
           Conocer la unidad
         </span>
       </div>

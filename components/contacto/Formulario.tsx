@@ -56,10 +56,8 @@ export function Formulario() {
   if (enviado) {
     return (
       <div
+        className="hf-panel"
         style={{
-          background: "var(--surface)",
-          boxShadow: "inset 0 0 0 1px var(--border-hair), var(--shadow-md)",
-          borderRadius: "var(--radius-sm)",
           padding: "var(--pad-card)",
           minHeight: "420px",
           display: "flex",
@@ -76,7 +74,7 @@ export function Formulario() {
           Abrimos tu programa de correo con la solicitud lista. Envíala y te conectamos con la unidad del grupo que
           resuelve tu proyecto.
         </p>
-        <Button variant="secondary" size="md" onClick={() => setEnviado(false)}>
+        <Button variant="secondary" type="button" onClick={() => setEnviado(false)}>
           Escribir otra solicitud
         </Button>
       </div>
@@ -86,10 +84,8 @@ export function Formulario() {
   return (
     <form
       onSubmit={enviar}
+      className="hf-panel"
       style={{
-        background: "var(--surface)",
-        boxShadow: "inset 0 0 0 1px var(--border-hair), var(--shadow-md)",
-        borderRadius: "var(--radius-sm)",
         padding: "var(--pad-card)",
         display: "flex",
         flexDirection: "column",
@@ -107,10 +103,8 @@ export function Formulario() {
 
       <Button
         variant="primary"
-        size="lg"
         fullWidth
         disabled={!destino}
-        style={{ marginTop: "var(--space-2)" }}
       >
         Enviar solicitud
       </Button>

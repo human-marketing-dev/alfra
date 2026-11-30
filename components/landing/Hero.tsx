@@ -10,11 +10,6 @@ import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { HeroFoto } from "@/components/site/HeroFoto";
 
-const BOTON_CONTORNO: React.CSSProperties = {
-  color: "var(--neutral-0)",
-  boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.5)",
-};
-
 export function Hero() {
   return (
     <HeroFoto
@@ -38,11 +33,11 @@ export function Hero() {
               ALFRA Grupo Inmobiliario opera {enLetras(EMPRESAS.length)} unidades de negocio especializadas: asesoría
               inmobiliaria, desarrollo industrial, desarrollo residencial e inversión.
             </p>
-            <div style={{ display: "flex", gap: "var(--space-3)", flexWrap: "wrap", marginTop: "var(--space-6)" }}>
-              <Button variant="primary" size="lg" href="/#unidades">
+            <div style={{ display: "flex", gap: "var(--space-3)", flexWrap: "wrap", marginTop: "var(--gap-actions)" }}>
+              <Button variant="primary" href="/#unidades">
                 Ver las unidades
               </Button>
-              <Button variant="ghost" size="lg" href="/contacto" style={BOTON_CONTORNO}>
+              <Button variant="secondary" href="/contacto">
                 Solicita información
               </Button>
             </div>

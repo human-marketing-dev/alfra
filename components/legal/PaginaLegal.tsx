@@ -2,8 +2,7 @@
    actualización, índice lateral fijo y el cuerpo del documento.
    Todo sale de un `DocumentoLegal` (lib/legal.tsx). */
 import React from "react";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { HeroFoto } from "@/components/site/HeroFoto";
+import { EncabezadoPagina } from "@/components/site/EncabezadoPagina";
 import type { DocumentoLegal } from "@/lib/legal";
 
 function fechaLarga(iso: string) {
@@ -18,19 +17,13 @@ export function PaginaLegal({ documento }: { documento: DocumentoLegal }) {
 
   return (
     <>
-      <HeroFoto bajoHeader>
-        <div className="hf-container" style={{ paddingTop: "var(--hero-top)", paddingBottom: "var(--hero-bottom)" }}>
-          <div className="hf-enter" style={{ maxWidth: "820px" }}>
-            <Eyebrow style={{ marginBottom: "var(--gap-eyebrow)" }}>Legal</Eyebrow>
-            <h1 className="t-h1">{titulo}</h1>
-            {actualizado && (
-              <p className="t-label" style={{ marginTop: "var(--gap-title)" }}>
-                Última actualización: <time dateTime={actualizado}>{fechaLarga(actualizado)}</time>
-              </p>
-            )}
-          </div>
-        </div>
-      </HeroFoto>
+      <EncabezadoPagina eyebrow="Legal" titulo={titulo}>
+        {actualizado && (
+          <p className="t-label">
+            Última actualización: <time dateTime={actualizado}>{fechaLarga(actualizado)}</time>
+          </p>
+        )}
+      </EncabezadoPagina>
 
       <section className="hf-section" style={{ background: "var(--bg-page)" }}>
         <div className="hf-container hf-legal-layout">

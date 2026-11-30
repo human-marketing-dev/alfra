@@ -55,17 +55,20 @@ Heros: `--hero-top` = alto del header + 48 px (32 en móvil); `--hero-bottom` = 
 
 ## Componentes base
 
-- `SectionHeading`: antetítulo + titular + entrada. Es el único lugar donde se arma esa terna. `layout="split"` pone la entrada a la derecha del titular en escritorio (encabezado editorial).
-- `HeroFoto`: panel oscuro con foto o video. Degradados y velos siempre en negro/gris, nunca azul.
-  - `disposicion="completa"`: **hero del inicio**. Foto (o video) a todo el ancho y alto de la pantalla, bajo el header transparente, con degradado negro abajo a la izquierda para el texto. Titular abajo a la izquierda, entrada y botones a la derecha. Video en `public/video/hero-inicio.mp4` (ruta en `HERO_INICIO`, `lib/grupo.ts`); mientras no exista se ve la foto.
-  - Heros de unidad: también `completa`, pero se distinguen del inicio por la composición: ruta «Unidades / nombre» arriba, un solo bloque de texto a la izquierda abierto por una línea fina blanca (`.hf-hero-unidad`), antetítulo con el frente y titular `t-h1` (el inicio usa `t-display` y reparte titular y entrada en dos columnas).
-  - `disposicion="dividida"` (por defecto, hoy sin uso): texto en bloque negro sólido y foto limpia a la derecha.
-  - `disposicion="fondo"`: banda del último CTA, foto detrás con velo negro.
-- **Header**: transparente sobre el hero (logo y menú en blanco); al hacer scroll pasa a barra blanca.
+Regla: cada pieza existe una sola vez. Si dos cosas cumplen el mismo papel, usan el mismo componente o la misma clase; no se escriben colores, tamaños ni sombras a mano.
+
+- **Botón** (`Button`, clases `.hf-btn`): un solo tamaño (48 px de alto, texto `--fs-boton` 13 px en versales) en todo el sitio, header incluido. Dos variantes: `primary` (relleno azul, la acción principal) y `secondary` (contorno; negro sobre claro y blanco dentro de `.is-dark`). Sin íconos. `fullWidth` sólo en formularios.
+- **Enlace de acción** (`.hf-enlace`): etiqueta azul que se subraya en hover. «Conocer la unidad», «Ver las cuatro unidades».
+- **Superficies**: `.hf-panel` (blanco + borde fino, sin sombra) para tarjetas de servicio y el formulario; `.hf-card` es el mismo panel con enlace (en hover se marca el borde y la foto se acerca); `.hf-flotante` (panel + sombra) sólo para lo que se encima: el menú desplegable y el panel sobre la foto de «A quién sirve». Las fotos no llevan sombra.
+- **Campos** (`Input`, `Select`): 48 px de alto, borde `--border-line`, foco azul, etiqueta `.t-label`.
+- **Numeración** «01, 02…»: siempre `.t-label` en azul.
+- `SectionHeading`: antetítulo + titular + entrada. Es el único lugar donde se arma esa terna en secciones. `layout="split"` pone la entrada a la derecha del titular.
+- **Encabezados de página**, dos tipos y nada más:
+  - Páginas principales (inicio y unidades): `HeroFoto disposicion="completa"`, foto a pantalla completa bajo el header transparente, degradado negro para el texto. El inicio reparte titular y entrada en dos columnas; las unidades ponen la ruta «Unidades / nombre» arriba y un solo bloque de texto abierto por una línea fina. Video del inicio en `public/video/hero-inicio.mp4` (`HERO_INICIO`, `lib/grupo.ts`).
+  - Páginas de servicio (contacto, legales): `EncabezadoPagina`, bloque negro corto sin foto.
+  - `HeroFoto disposicion="fondo"`: sólo la banda del último CTA, foto detrás con velo negro.
+- **Header**: transparente sobre el hero (logo y menú en blanco); al hacer scroll pasa a barra blanca. Su botón es el mismo `primary` de todo el sitio.
 - `UnidadCard`: tarjeta de unidad con foto (`completa` / `compacta`).
-- `Button` (sólo cambia el fondo en hover, sin íconos), `Eyebrow`, `Stat`.
-- **Sin íconos decorativos**: ni chips de ícono en tarjetas, pilares o servicios, ni flechas en botones y enlaces, ni íconos en datos de contacto. `Icon` queda sólo para controles (menú, cerrar, desplegables, mapa).
-- `.hf-tile`: tarjeta de contenido sin enlace (servicios) con hover suave.
 
 ## Forma y movimiento
 

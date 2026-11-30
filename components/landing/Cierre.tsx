@@ -20,17 +20,15 @@ export function Cierre({ foto }: { foto?: FotoFondo }) {
           maxWidth="820px"
         />
         <div style={{ display: "flex", gap: "var(--space-3)", flexWrap: "wrap", marginTop: "var(--gap-actions)" }}>
-          <Button variant="primary" size="lg" href="/contacto">
+          <Button variant="primary" href="/contacto">
             Solicita información
           </Button>
           {whatsapp && (
             <Button
-              variant="ghost"
-              size="lg"
+              variant="secondary"
               href={whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ color: "var(--neutral-0)", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.4)" }}
             >
               Escribir por WhatsApp
             </Button>

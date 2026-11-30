@@ -18,8 +18,8 @@ import { GRUPO } from "@/lib/grupo";
 
 const ENLACE: React.CSSProperties = {
   fontFamily: "var(--font-sans)",
-  fontWeight: 600,
-  fontSize: "var(--fs-eyebrow)",
+  fontWeight: 400,
+  fontSize: "var(--fs-boton)",
   letterSpacing: "0.12em",
   textTransform: "uppercase",
   textDecoration: "none",
@@ -158,11 +158,9 @@ export function SiteHeader() {
             {empresas && (
               <div id="menu-empresas" style={{ position: "absolute", top: "100%", right: 0, paddingTop: "14px" }}>
                 <div
+                  className="hf-flotante"
                   style={{
                     width: "min(92vw, 620px)",
-                    background: "var(--surface)",
-                    borderRadius: "var(--radius-sm)",
-                    boxShadow: "inset 0 0 0 1px var(--border-hair), var(--shadow-lg)",
                     padding: "var(--space-4)",
                     display: "grid",
                     gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
@@ -176,21 +174,12 @@ export function SiteHeader() {
                   <Link
                     href="/#unidades"
                     onClick={cerrarTodo}
+                    className="hf-enlace"
                     style={{
                       gridColumn: "1 / -1",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
                       marginTop: "var(--space-2)",
                       padding: "var(--space-4) var(--space-3) var(--space-2)",
                       borderTop: "1px solid var(--border-hair)",
-                      fontFamily: "var(--font-sans)",
-                      fontWeight: 600,
-                      fontSize: "var(--fs-label)",
-                      letterSpacing: "0.14em",
-                      textTransform: "uppercase",
-                      color: "var(--text-brand)",
-                      textDecoration: "none",
                     }}
                   >
                     Ver las {enLetras(EMPRESAS.length)} unidades
@@ -200,12 +189,7 @@ export function SiteHeader() {
             )}
           </div>
 
-          <Button
-            size="sm"
-            variant={onDark ? "inverse" : "primary"}
-            href="/contacto"
-            onClick={cerrarTodo}
-          >
+          <Button variant="primary" href="/contacto" onClick={cerrarTodo}>
             Solicita información
           </Button>
         </nav>
@@ -286,7 +270,7 @@ export function SiteHeader() {
               </div>
             )}
 
-            <Button size="sm" variant="primary" href="/contacto" onClick={cerrarTodo}>
+            <Button variant="primary" href="/contacto" onClick={cerrarTodo}>
               Solicita información
             </Button>
           </div>
@@ -328,17 +312,7 @@ function EnlaceEmpresa({ empresa, onNavigate }: { empresa: Empresa; onNavigate: 
         >
           {empresa.nombre}
         </span>
-        <span
-          style={{
-            fontFamily: "var(--font-sans)",
-            fontWeight: 600,
-            fontSize: "var(--fs-label)",
-            letterSpacing: "0.14em",
-            textTransform: "uppercase",
-            color: "var(--text-accent)",
-            lineHeight: 1.2,
-          }}
-        >
+        <span className="t-label t-accent">
           {empresa.frente}
         </span>
       </span>

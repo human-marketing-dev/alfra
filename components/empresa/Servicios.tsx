@@ -23,10 +23,8 @@ export function Servicios({ empresa }: { empresa: Empresa }) {
           {empresa.servicios.map((s, i) => (
             <div
               key={s.titulo}
-              className="hf-tile"
+              className="hf-panel"
               style={{
-                background: "var(--surface)",
-                borderRadius: "var(--radius-sm)",
                 padding: "var(--pad-card)",
                 display: "flex",
                 flexDirection: "column",

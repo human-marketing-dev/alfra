@@ -39,17 +39,7 @@ export function Input({
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "8px", ...containerStyle }}>
       {label && (
-        <label
-          htmlFor={fieldId}
-          style={{
-            fontFamily: "var(--font-sans)",
-            fontWeight: 600,
-            fontSize: "var(--fs-label)",
-            letterSpacing: "0.14em",
-            textTransform: "uppercase",
-            color: "var(--text-muted)",
-          }}
-        >
+        <label htmlFor={fieldId} className="t-label">
           {label}
         </label>
       )}
