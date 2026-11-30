@@ -122,7 +122,7 @@ export function MapaPresencia({ ubicaciones }: { ubicaciones: Ubicacion[] }) {
             >
               <span className="t-label t-accent">{String(i + 1).padStart(2, "0")}</span>
               <span style={{ display: "flex", flexDirection: "column", gap: "4px", flex: 1, textAlign: "left" }}>
-                <span className="t-h4">{u.nombre}</span>
+                <span className="t-h3">{u.nombre}</span>
                 <span className="t-small t-muted">
                   {u.zona}
                   {u.detalle ? ` · ${u.detalle}` : ""}

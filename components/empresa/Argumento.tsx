@@ -16,8 +16,8 @@ export function Argumento({ empresa }: { empresa: Empresa }) {
       <div className="hf-container hf-grid-2" style={{ alignItems: "start" }}>
         <SectionHeading eyebrow="Por qué ahorras" title={argumento.titulo} maxWidth="560px" />
         <div style={{ display: "flex", flexDirection: "column", gap: "var(--gap-stack)" }}>
-          {argumento.parrafos.map((p, i) => (
-            <p key={p} className={i === 0 ? "t-lead" : "t-body"}>
+          {argumento.parrafos.map((p) => (
+            <p key={p} className="t-body">
               {conCursivas(p)}
             </p>
           ))}

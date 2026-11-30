@@ -80,7 +80,7 @@ export function Audiencia({ empresa }: { empresa: Empresa }) {
                   <div className="t-label" style={{ marginBottom: "var(--space-2)" }}>
                     Modelo
                   </div>
-                  <p className="t-h4">{empresa.modeloReferencia}</p>
+                  <p className="t-h3">{empresa.modeloReferencia}</p>
                 </>
               )}
               {empresa.pruebas.length > 0 && (

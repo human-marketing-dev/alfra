@@ -44,7 +44,7 @@ export default function Page() {
             <h2 className="t-h2 t-dos-pesos">
               Cuéntanos qué <strong>tienes en mente.</strong>
             </h2>
-            <p className="t-body measure-sm" style={{ marginTop: "var(--gap-title)", marginBottom: "var(--gap-actions)" }}>
+            <p className="t-lead measure-sm" style={{ marginTop: "var(--gap-title)", marginBottom: "var(--gap-actions)" }}>
               Marca el frente que más se parece a tu proyecto y la solicitud llega a la unidad que lo atiende. Si no es
               claro cuál, deja la opción abierta y lo resolvemos en la primera conversación.
             </p>

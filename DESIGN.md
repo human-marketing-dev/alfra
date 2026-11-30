@@ -6,24 +6,24 @@ Los tokens y clases están en `app/globals.css`. Ningún componente escribe tama
 
 Dos familias, con dirección formal:
 
-- **Cormorant Garamond** (serif, `next/font/google`, `--font-cormorant`): sólo titulares y cifras (`--font-display`: `.t-display`, `.t-h1`–`.t-h4`, `.t-stat`, títulos legales). Pesos 500/600 y su itálica.
+- **Cormorant Garamond** (serif, `next/font/google`, `--font-cormorant`): sólo titulares y cifras (`--font-display`: `.t-h1`–`.t-h3`, `.t-stat`, títulos legales). El menú, incluido el desplegable de unidades, va en Object Sans. Pesos 500/600 y su itálica.
 - **Object Sans** (archivos locales en `app/fonts/`, `next/font/local`): todo lo demás (texto, antetítulos, etiquetas, botones, menú). Regular y Heavy: un `font-weight` de 100–650 usa Regular y de 651–900 usa Heavy. `--font-sans/serif/mono` apuntan a ella.
 
 | Clase | Uso | Tamaño (móvil → escritorio) | Familia |
 | :-- | :-- | :-- | :-- |
-| `.t-display` | Titular del home | 48 → 96 px | Cormorant Garamond 500 |
-| `.t-h1` | Titular de página (unidad, contacto) | 40 → 72 px | Cormorant Garamond 500 |
+| `.t-h1` | Titular de página: hero del inicio, heros de unidad, contacto, legales | 40 → 72 px | Cormorant Garamond 500 |
 | `.t-h2` | Titular de sección | 32 → 56 px | Cormorant Garamond 500 |
-| `.t-h3` | Titular de tarjeta / bloque | 22 → 27 px | Cormorant Garamond 600 |
-| `.t-h4` | Subtítulo menor | 19 → 20 px | Cormorant Garamond 600 |
-| `.t-lead` | Entrada bajo un titular | 18 → 21 px | Object Sans Regular |
+| `.t-h3` | Titular de tarjeta, bloque o elemento de lista (unidades, pilares, servicios, mapa) | 22 → 27 px | Cormorant Garamond 600 |
+| `.t-lead` | Entrada directamente bajo un titular h1/h2 (heros y secciones) | 18 → 21 px | Object Sans Regular |
 | `.t-body` | Texto corrido | 17 px | Object Sans Regular |
 | `.t-small` | Texto de tarjeta, notas | 15 px | Object Sans Regular |
 | `.t-eyebrow` | Antetítulo en versales, sin línea decorativa | 12 px, tracking 0.18em | Object Sans Regular |
-| `.t-label` | Etiqueta de dato | 11 px, tracking 0.14em | Object Sans Regular |
-| `.t-stat` | Cifras | 36 → 56 px | Cormorant Garamond 500, cifras de caja alta |
+| `.t-label` | Etiqueta de dato, numeración («01»), ruta | 11 px, tracking 0.14em | Object Sans Regular |
+| `.t-stat` | Cifras grandes (sólo el bloque de datos del grupo) | 36 → 56 px | Cormorant Garamond 500, cifras de caja alta |
 
-El color sale del contexto: dentro de `.is-dark` todo se invierte solo (blancos y azul claro).
+Regla: una sola escala. Mismo rol, misma clase en todas las páginas (por ejemplo, el hero del inicio y el de las unidades usan `t-h1` + `t-lead`). No hay `t-display` ni `t-h4`, y ningún componente cambia tamaños o tracking a mano.
+
+El color sale del contexto: dentro de `.is-dark` todo se invierte solo (blancos).
 
 ## Espaciado (ritmo vertical)
 

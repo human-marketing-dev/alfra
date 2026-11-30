@@ -85,7 +85,7 @@ export function SiteFooter() {
             gap: "var(--space-4)",
           }}
         >
-          <span className="t-label" style={{ letterSpacing: "0.08em", color: "rgba(255,255,255,0.7)" }}>
+          <span className="t-label" style={{ color: "rgba(255,255,255,0.7)" }}>
             © {new Date().getFullYear()} {GRUPO.nombre}
           </span>
           <nav aria-label="Legal" style={{ display: "flex", gap: "var(--gap-stack)", flexWrap: "wrap" }}>

@@ -1,8 +1,9 @@
 /* Página de unidad — hero.
    Foto a pantalla completa, como el inicio, pero con composición propia:
    ruta «Unidades / nombre» arriba y un solo bloque de texto a la
-   izquierda, abierto por una línea fina, con titular t-h1 (el inicio usa
-   t-display y reparte titular y entrada en dos columnas). */
+   izquierda, abierto por una línea fina, con la misma escala que el inicio
+   (titular t-h1, entrada t-lead), que reparte titular y entrada en dos
+   columnas. */
 import React from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";

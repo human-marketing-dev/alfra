@@ -307,7 +307,7 @@ function EnlaceEmpresa({ empresa, onNavigate }: { empresa: Empresa; onNavigate: 
       onMouseLeave={() => setHover(false)}
       style={{
         display: "flex",
-        alignItems: "center",
+        alignItems: "flex-start",
         gap: "12px",
         padding: "var(--space-3)",
         borderRadius: "var(--radius-xs)",
@@ -319,12 +319,11 @@ function EnlaceEmpresa({ empresa, onNavigate }: { empresa: Empresa; onNavigate: 
       <span style={{ display: "flex", flexDirection: "column", gap: "3px", minWidth: 0 }}>
         <span
           style={{
-            fontFamily: "var(--font-display)",
-            fontWeight: 600,
+            fontFamily: "var(--font-sans)",
+            fontWeight: 400,
             fontSize: "var(--fs-small)",
-            letterSpacing: "-0.005em",
             color: "var(--text-strong)",
-            lineHeight: 1.25,
+            lineHeight: 1.3,
           }}
         >
           {empresa.nombre}

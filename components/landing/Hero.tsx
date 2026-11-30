@@ -29,12 +29,12 @@ export function Hero() {
         <div className="hf-enter hf-hero-completo-grid">
           <div>
             <Eyebrow style={{ marginBottom: "var(--gap-eyebrow)" }}>Grupo inmobiliario integral · Monterrey</Eyebrow>
-            <h1 className="t-display t-dos-pesos">
+            <h1 className="t-h1 t-dos-pesos">
               Convertimos oportunidades <strong>inmobiliarias en negocio.</strong>
             </h1>
           </div>
           <div>
-            <p className="t-body" style={{ maxWidth: "440px" }}>
+            <p className="t-lead" style={{ maxWidth: "480px" }}>
               ALFRA Grupo Inmobiliario opera {enLetras(EMPRESAS.length)} unidades de negocio especializadas: asesoría
               inmobiliaria, desarrollo industrial, desarrollo residencial e inversión.
             </p>

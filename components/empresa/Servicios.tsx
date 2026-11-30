@@ -41,11 +41,11 @@ export function Servicios({ empresa }: { empresa: Empresa }) {
                   marginBottom: "var(--gap-item)",
                 }}
               >
-                <span className="t-stat" style={{ fontSize: "var(--fs-h3)", color: "var(--text-accent)" }}>
+                <span className="t-label t-accent">
                   {String(i + 1).padStart(2, "0")}
                 </span>
               </div>
-              <h3 className="t-h4">{conCursivas(s.titulo)}</h3>
+              <h3 className="t-h3">{conCursivas(s.titulo)}</h3>
               <p className="t-small">{conCursivas(s.descripcion)}</p>
             </div>
           ))}

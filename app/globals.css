@@ -197,7 +197,6 @@
      stat     36 → 56   cifra
    ───────────────────────────────────────────────────────────── */
 :root {
-  --fs-display: clamp(3rem, 1.2rem + 4.6vw, 6rem);
   --fs-h1:      clamp(2.5rem, 1.33rem + 3vw, 4.5rem);
   --fs-h2:      clamp(2rem, 1.13rem + 2.23vw, 3.5rem);
   --fs-h3:      clamp(1.375rem, 1.2rem + 0.45vw, 1.6875rem);
@@ -248,21 +247,17 @@
   color: var(--c-body);
 }
 
-.t-display,
 .t-h1,
 .t-h2,
-.t-h3,
-.t-h4 {
+.t-h3 {
   font-family: var(--font-display);
   color: var(--c-strong);
   margin: 0;
   text-wrap: balance;
 }
-.t-display { font-size: var(--fs-display); font-weight: 500; line-height: 1.02; letter-spacing: -0.015em; }
 .t-h1      { font-size: var(--fs-h1);      font-weight: 500; line-height: 1.05; letter-spacing: -0.012em; }
 .t-h2      { font-size: var(--fs-h2);      font-weight: 500; line-height: 1.1;  letter-spacing: -0.01em; }
 .t-h3      { font-size: var(--fs-h3);      font-weight: 600; line-height: 1.2;  letter-spacing: 0; }
-.t-h4      { font-size: var(--fs-h4);      font-weight: 600; line-height: 1.3;  letter-spacing: 0; }
 
 .t-lead,
 .t-body,
