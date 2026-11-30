@@ -1,7 +1,7 @@
 /* Página de unidad — hero.
    Foto a pantalla completa, como el inicio, pero con composición propia:
-   ruta «Unidades / nombre» arriba y un solo bloque de texto a la
-   izquierda, abierto por una línea fina, con la misma escala que el inicio
+   un solo bloque de texto a la izquierda (sector, titular, entrada y
+   acciones) y la ruta «Unidades / nombre» discreta abajo, con la misma escala que el inicio
    (titular t-h1, entrada t-lead), que reparte titular y entrada en dos
    columnas. */
 import React from "react";
@@ -18,13 +18,6 @@ export function EmpresaHero({ empresa }: { empresa: Empresa }) {
         className="hf-container hf-hero-pantalla"
         style={{ paddingTop: "var(--hero-top)", paddingBottom: "var(--hero-bottom)" }}
       >
-        {/* Ruta arriba: dice en qué unidad estás y regresa a todas. */}
-        <nav aria-label="Ruta" className="t-label hf-hero-ruta">
-          <Link href="/#unidades">Unidades</Link>
-          <span aria-hidden>/</span>
-          <span aria-current="page">{empresa.nombre}</span>
-        </nav>
-
         <div className="hf-enter hf-hero-texto hf-hero-unidad">
           <p className="t-eyebrow" style={{ marginBottom: "var(--gap-eyebrow)" }}>
             {empresa.frente}
@@ -49,6 +42,13 @@ export function EmpresaHero({ empresa }: { empresa: Empresa }) {
             )}
           </div>
         </div>
+
+        {/* Ruta abajo, discreta: en qué unidad estás y regreso a todas. */}
+        <nav aria-label="Ruta" className="t-label hf-hero-ruta">
+          <Link href="/#unidades">Unidades</Link>
+          <span aria-hidden>/</span>
+          <span aria-current="page">{empresa.nombre}</span>
+        </nav>
       </div>
     </HeroFoto>
   );

@@ -64,7 +64,7 @@ Regla: cada pieza existe una sola vez. Si dos cosas cumplen el mismo papel, usan
 - **Numeración** «01, 02…»: siempre `.t-label` en azul.
 - `SectionHeading`: antetítulo + titular + entrada. Es el único lugar donde se arma esa terna en secciones. `layout="split"` pone la entrada a la derecha del titular.
 - **Encabezados de página**, dos tipos y nada más:
-  - Páginas principales (inicio y unidades): `HeroFoto disposicion="completa"`, foto a pantalla completa bajo el header transparente, degradado negro para el texto. El inicio reparte titular y entrada en dos columnas; las unidades ponen la ruta «Unidades / nombre» arriba y un solo bloque de texto abierto por una línea fina. Video del inicio en `public/video/hero-inicio.mp4` (`HERO_INICIO`, `lib/grupo.ts`).
+  - Páginas principales (inicio y unidades): `HeroFoto disposicion="completa"`, foto a pantalla completa bajo el header transparente, degradado negro para el texto. El inicio reparte titular y entrada en dos columnas; las unidades ponen un solo bloque de texto a la izquierda (sector, titular, entrada, botones), separado sólo por espacio, y la ruta «Unidades / nombre» discreta al pie. Video del inicio en `public/video/hero-inicio.mp4` (`HERO_INICIO`, `lib/grupo.ts`).
   - Páginas de servicio (contacto, legales): `EncabezadoPagina`, bloque negro corto sin foto.
   - `HeroFoto disposicion="fondo"`: sólo la banda del último CTA, foto detrás con velo negro.
 - **Header**: transparente sobre el hero (logo y menú en blanco); al hacer scroll pasa a barra blanca. Su botón es el mismo `primary` de todo el sitio.
