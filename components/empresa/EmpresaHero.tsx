@@ -5,7 +5,6 @@
 import React from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
-import { Icon } from "@/components/ui/Icon";
 import { HeroFoto } from "@/components/site/HeroFoto";
 import type { Empresa } from "@/lib/empresas";
 import { conCursivas, dosPesos } from "@/lib/tipografia";
@@ -26,26 +25,13 @@ export function EmpresaHero({ empresa }: { empresa: Empresa }) {
             textDecoration: "none",
           }}
         >
-          <Icon name="arrow-left" size={15} />
-          Las unidades
+          Volver a las unidades
         </Link>
 
         <div className="hf-enter hf-hero-texto">
-          <div style={{ display: "flex", alignItems: "center", gap: "var(--gap-item)", marginBottom: "var(--gap-stack)" }}>
-            <span
-              style={{
-                width: 44,
-                height: 44,
-                display: "grid",
-                placeItems: "center",
-                borderRadius: "var(--radius-xs)",
-                boxShadow: "inset 0 0 0 1px var(--c-line)",
-              }}
-            >
-              <Icon name={empresa.icono} size={22} color="var(--brand-300)" stroke={1.4} />
-            </span>
-            <span className="t-h3">{empresa.nombre}</span>
-          </div>
+          <p className="t-eyebrow" style={{ marginBottom: "var(--gap-stack)" }}>
+            {empresa.nombre}
+          </p>
 
           {empresa.titular && <h1 className="t-h1 t-dos-pesos">{dosPesos(empresa.titular)}</h1>}
 
@@ -56,7 +42,7 @@ export function EmpresaHero({ empresa }: { empresa: Empresa }) {
           )}
 
           <div style={{ display: "flex", gap: "var(--space-3)", flexWrap: "wrap", marginTop: "var(--gap-actions)" }}>
-            <Button variant="primary" size="lg" href="/contacto" rightIcon={<Icon name="arrow-right" size={16} />}>
+            <Button variant="primary" size="lg" href="/contacto">
               Solicita información
             </Button>
             {empresa.servicios.length > 0 && (

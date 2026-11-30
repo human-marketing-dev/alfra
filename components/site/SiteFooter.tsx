@@ -3,7 +3,6 @@
    por confirmar (lib/grupo.ts) simplemente no se renderizan. */
 import React from "react";
 import Link from "next/link";
-import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/site/Logo";
 import { EMPRESAS } from "@/lib/empresas";
 import { BOILERPLATE, CONTACTO, GRUPO, correoHref, telefonoHref } from "@/lib/grupo";
@@ -53,21 +52,18 @@ export function SiteFooter() {
               <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-3)" }}>
                 {correo && (
                   <a href={correo} className="t-small" style={{ ...item, display: "inline-flex", alignItems: "center", gap: "10px" }}>
-                    <Icon name="mail" size={16} color="var(--brand-300)" />
                     {CONTACTO.correo}
                   </a>
                 )}
                 {telefono && (
                   <a href={telefono} className="t-small" style={{ ...item, display: "inline-flex", alignItems: "center", gap: "10px" }}>
-                    <Icon name="phone" size={16} color="var(--brand-300)" />
                     {CONTACTO.telefono}
                   </a>
                 )}
                 <span className="t-small" style={{ ...item, display: "inline-flex", alignItems: "center", gap: "10px" }}>
-                  <Icon name="map-pin" size={16} color="var(--brand-300)" />
                   {CONTACTO.ciudad}
                 </span>
-                <Link href="/contacto" className="t-small" style={{ ...item, color: "var(--brand-300)" }}>
+                <Link href="/contacto" className="t-small" style={{ ...item, color: "var(--neutral-0)", textDecoration: "underline", textUnderlineOffset: "4px" }}>
                   Solicita información
                 </Link>
               </div>

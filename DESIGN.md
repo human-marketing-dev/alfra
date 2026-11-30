@@ -4,21 +4,24 @@ Los tokens y clases están en `app/globals.css`. Ningún componente escribe tama
 
 ## Tipografía
 
-Una sola familia: **Object Sans** (archivos locales en `app/fonts/`, cargados con `next/font/local` en `app/layout.tsx`). Sólo hay dos pesos, Regular y Heavy, con sus itálicas: un `font-weight` de 100–650 usa Regular y de 651–900 usa Heavy. Los alias `--font-display/sans/serif/mono` apuntan todos a ella.
+Dos familias, con dirección formal:
+
+- **Cormorant Garamond** (serif, `next/font/google`, `--font-cormorant`): sólo titulares y cifras (`--font-display`: `.t-display`, `.t-h1`–`.t-h4`, `.t-stat`, títulos legales). Pesos 500/600 y su itálica.
+- **Object Sans** (archivos locales en `app/fonts/`, `next/font/local`): todo lo demás (texto, antetítulos, etiquetas, botones, menú). Regular y Heavy: un `font-weight` de 100–650 usa Regular y de 651–900 usa Heavy. `--font-sans/serif/mono` apuntan a ella.
 
 | Clase | Uso | Tamaño (móvil → escritorio) | Familia |
 | :-- | :-- | :-- | :-- |
-| `.t-display` | Titular del home | 44 → 88 px | Object Sans Heavy |
-| `.t-h1` | Titular de página (unidad, contacto) | 38 → 68 px | Object Sans Heavy |
-| `.t-h2` | Titular de sección | 30 → 52 px | Object Sans Heavy |
-| `.t-h3` | Titular de tarjeta / bloque | 20 → 24 px | Object Sans Heavy |
-| `.t-h4` | Subtítulo menor | 17 → 18 px | Object Sans Regular |
+| `.t-display` | Titular del home | 48 → 96 px | Cormorant Garamond 500 |
+| `.t-h1` | Titular de página (unidad, contacto) | 40 → 72 px | Cormorant Garamond 500 |
+| `.t-h2` | Titular de sección | 32 → 56 px | Cormorant Garamond 500 |
+| `.t-h3` | Titular de tarjeta / bloque | 22 → 27 px | Cormorant Garamond 600 |
+| `.t-h4` | Subtítulo menor | 19 → 20 px | Cormorant Garamond 600 |
 | `.t-lead` | Entrada bajo un titular | 18 → 21 px | Object Sans Regular |
 | `.t-body` | Texto corrido | 17 px | Object Sans Regular |
 | `.t-small` | Texto de tarjeta, notas | 15 px | Object Sans Regular |
 | `.t-eyebrow` | Antetítulo en versales, sin línea decorativa | 12 px, tracking 0.18em | Object Sans Regular |
 | `.t-label` | Etiqueta de dato | 11 px, tracking 0.14em | Object Sans Regular |
-| `.t-stat` | Cifras | 36 → 56 px | Object Sans Heavy, cifras tabulares |
+| `.t-stat` | Cifras | 36 → 56 px | Cormorant Garamond 500, cifras de caja alta |
 
 El color sale del contexto: dentro de `.is-dark` todo se invierte solo (blancos y azul claro).
 
@@ -46,39 +49,40 @@ Heros: `--hero-top` = alto del header + 48 px (32 en móvil); `--hero-bottom` = 
 
 ## Logotipo y SEO
 
-- Logotipo vigente: `ALFRA` con la escuadra verde, en `public/logos/alfra/` (webp sin fondo). El sitio usa `alfra-marca-*` (sin la línea «Agencia Inmobiliaria»); `alfra-logo-*` es el archivo completo. Registro en `lib/logos.ts`.
+- Logotipo vigente: `ALFRA` con la escuadra verde (el único lugar donde aparece el verde), en `public/logos/alfra/` (webp sin fondo). El sitio usa `alfra-marca-*` (sin la línea «Agencia Inmobiliaria»); `alfra-logo-*` es el archivo completo. Registro en `lib/logos.ts`.
 - Favicon e iconos: `app/favicon.ico`, `app/icon.png`, `app/apple-icon.png`. Imagen para compartir: `app/opengraph-image.png` (y `twitter-image.png`).
 - Metadatos: `metadataBase`, canónicas, Open Graph y Twitter por página; datos estructurados `Organization` en el layout; `app/sitemap.ts` y `app/robots.ts`. La URL pública sale de `NEXT_PUBLIC_SITE_URL` (`lib/sitio.ts`); hay que definirla en producción.
 
 ## Componentes base
 
 - `SectionHeading`: antetítulo + titular + entrada. Es el único lugar donde se arma esa terna. `layout="split"` pone la entrada a la derecha del titular en escritorio (encabezado editorial).
-- `HeroFoto`: panel oscuro con foto o video. **Las fotos no llevan velos ni degradados**: en los heros (`disposicion="dividida"`, por defecto) el texto va en un bloque azul marino sólido y la foto limpia a la derecha (40 % del ancho, a sangre y debajo del header); en ≤1080 la foto pasa abajo del texto. La única excepción es la banda del último CTA (`disposicion="fondo"`), con la foto detrás y velo. Los pilares del home ponen la foto limpia junto a los tres pilares; las tarjetas muestran la foto sin degradado.
-- **Hero del inicio**: video de fondo en `public/video/hero-inicio.mp4` (ruta en `HERO_INICIO`, `lib/grupo.ts`). Para cambiarlo basta con subir el archivo con ese nombre.
+- `HeroFoto`: panel oscuro con foto o video. Degradados y velos siempre en negro/gris, nunca azul.
+  - `disposicion="completa"`: **hero del inicio**. Foto (o video) a todo el ancho y alto de la pantalla, bajo el header transparente, con degradado negro abajo a la izquierda para el texto. Titular abajo a la izquierda, entrada y botones a la derecha. Video en `public/video/hero-inicio.mp4` (ruta en `HERO_INICIO`, `lib/grupo.ts`); mientras no exista se ve la foto.
+  - `disposicion="dividida"` (por defecto): heros de unidad. Texto en bloque negro sólido y foto limpia a la derecha (40 % del ancho, a sangre, debajo del header); en ≤1080 la foto pasa abajo.
+  - `disposicion="fondo"`: banda del último CTA, foto detrás con velo negro.
+- **Header**: transparente sobre el hero (logo y menú en blanco); al hacer scroll pasa a barra blanca.
 - `UnidadCard`: tarjeta de unidad con foto (`completa` / `compacta`).
-- `Button` (sube 2 px en hover), `Eyebrow`, `Stat`, `Icon`.
+- `Button` (sólo cambia el fondo en hover, sin íconos), `Eyebrow`, `Stat`.
+- **Sin íconos decorativos**: ni chips de ícono en tarjetas, pilares o servicios, ni flechas en botones y enlaces, ni íconos en datos de contacto. `Icon` queda sólo para controles (menú, cerrar, desplegables, mapa).
 - `.hf-tile`: tarjeta de contenido sin enlace (servicios) con hover suave.
 
 ## Forma y movimiento
 
 - **Esquinas rectas** en todo el sitio: todos los `--radius-*` valen 0 (botones, tarjetas, fotos, paneles, campos). Sólo los marcadores del mapa son redondos.
-- Sombras: dobles y difusas en azul marino (`--shadow-xs`…`--shadow-xl`), con borde interior casi invisible; en hover el borde toma azul de marca.
+- Sombras: dobles y difusas en negro (`--shadow-xs`…`--shadow-xl`), con borde interior casi invisible. En hover las tarjetas no se levantan: se marca el borde y la foto se acerca apenas.
 - Aparición al hacer scroll: `data-reveal` en un elemento o `data-reveal-group` en una retícula (los hijos entran en cascada). Lo activa `components/site/Reveal.tsx`; sin JS o con *reduced motion* todo se ve sin animar.
 - Heros: `.hf-enter` al cargar la página.
 
 ## Color
 
-Azules y blancos, más un acento verde.
+Sólo el azul ALFRA como color; el resto es blanco, gris y negro.
 
-- **Verde de marca `#AFE517`** (`--verde`, hover `--verde-600`, texto encima `--verde-ink`): la escuadra del logotipo. Se usa con moderación y sólo sobre fondos oscuros: la segunda línea de los titulares a dos pesos sobre azul marino, el logotipo y la selección de texto. Los botones van en azul. Nunca como texto sobre fondo claro (contraste 1.4:1 sobre blanco); ahí el destacado de los titulares va en azul.
-- **Titulares a dos pesos**: «parte fina | parte destacada» en los textos (ver `dosPesos` en `lib/tipografia.tsx` y `.t-dos-pesos`). La primera parte va en Object Sans Regular y la segunda en Heavy, en su propia línea y en el color destacado (`--c-destacado`: verde sobre oscuro, azul sobre claro).
+- **Azul de marca `#2563EB`** (`--brand-700`): botones (también sobre fondos oscuros), enlaces, antetítulos y el destacado de los titulares sobre fondo claro. Hover `--brand-800` (`#1D4ED8`).
+- **Negro y grises** (`--neutral-*`, sin tinte azul): paneles oscuros (heros de unidad, pilares, cierre, pie) en `--neutral-950` `#0B0B0B` / `--neutral-900` `#151515`; página `--neutral-50` `#F7F7F6`, alterno `--neutral-100` `#EFEFEE`, líneas `--neutral-200`, texto `--neutral-800`. Degradados y velos siempre en negro/gris.
+- **Verde `#AFE517`**: sólo en la escuadra del logotipo. No es token del sitio.
+- **Titulares a dos tiempos**: «parte fina | parte destacada» (ver `dosPesos` en `lib/tipografia.tsx` y `.t-dos-pesos`). La segunda parte va en su propia línea, en itálica de Cormorant y en `--c-destacado`: azul sobre claro, blanco sobre oscuro.
 
-- **Azul de marca `#2563EB`** (`--brand-700`): botones (también sobre fondos oscuros), enlaces, iconos, antetítulos y acentos. Hover `--brand-800` (`#1D4ED8`).
-- **Azul claro** (`--brand-300` `#93B4FD`): antetítulos, etiquetas e iconos sobre fondos oscuros; halos del mapa.
-- **Azul marino** (`--brand-950` `#0B1634`, `--neutral-900` `#0F1A33`): heros, pilares, cierre, pie y velo sobre fotos.
-- **Blancos y grises azulados**: blanco `--neutral-0`, página `--neutral-50` `#F6F8FC`, alterno `--neutral-100` `#EDF1F8`, líneas `--neutral-200`, texto `--neutral-800`.
-
-Contraste: blanco sobre `#2563EB` 5.2:1 y `#2563EB` sobre `#F6F8FC` ≈4.9:1, ambos AA. 
+Contraste: blanco sobre `#2563EB` 5.2:1 y `#2563EB` sobre `#F7F7F6` ≈4.9:1, ambos AA. 
 
 ## Mapa de presencia
 

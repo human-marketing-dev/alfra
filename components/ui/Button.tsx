@@ -1,11 +1,11 @@
 "use client";
 
-/* ALFRA Button — geométrico, en altas y con tracking amplio. Forma de
-   píldora y un leve desplazamiento al pasar el cursor. */
+/* ALFRA Button — en altas, con tracking amplio y esquinas rectas.
+   Sin íconos ni desplazamientos: sólo cambia el fondo al pasar el cursor. */
 import React from "react";
 import Link from "next/link";
 
-type Variant = "primary" | "secondary" | "ghost" | "inverse" | "warm" | "accent";
+type Variant = "primary" | "secondary" | "ghost" | "inverse" | "warm";
 type Size = "sm" | "md" | "lg";
 
 const SIZES: Record<Size, { padding: string; fontSize: string; height: string; tracking: string }> = {
@@ -24,9 +24,6 @@ function variantStyle(variant: Variant): React.CSSProperties {
       return { background: "var(--neutral-0)", color: "var(--neutral-900)", boxShadow: "none" };
     case "warm":
       return { background: "var(--brand-500)", color: "var(--neutral-0)", boxShadow: "none" };
-    case "accent":
-      // Verde de marca: botón principal sobre fondos oscuros.
-      return { background: "var(--verde)", color: "var(--verde-ink)", boxShadow: "none" };
     case "primary":
     default:
       return { background: "var(--brand-700)", color: "var(--neutral-0)", boxShadow: "none" };
@@ -92,15 +89,12 @@ export function Button({
 
   const onEnter = (e: React.MouseEvent<HTMLElement>) => {
     if (disabled) return;
-    e.currentTarget.style.transform = "translateY(-2px)";
     if (variant === "primary") e.currentTarget.style.background = "var(--brand-800)";
     else if (variant === "warm") e.currentTarget.style.background = "var(--brand-700)";
-    else if (variant === "accent") e.currentTarget.style.background = "var(--verde-600)";
     else e.currentTarget.style.background = "var(--neutral-100)";
   };
   const onLeave = (e: React.MouseEvent<HTMLElement>) => {
     if (disabled) return;
-    e.currentTarget.style.transform = "";
     e.currentTarget.style.background = (v.background as string) ?? "transparent";
   };
 

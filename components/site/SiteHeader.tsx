@@ -194,7 +194,6 @@ export function SiteHeader() {
                     }}
                   >
                     Ver las {enLetras(EMPRESAS.length)} unidades
-                    <Icon name="arrow-right" size={15} />
                   </Link>
                 </div>
               </div>
@@ -206,7 +205,6 @@ export function SiteHeader() {
             variant={onDark ? "inverse" : "primary"}
             href="/contacto"
             onClick={cerrarTodo}
-            rightIcon={<Icon name="arrow-right" size={14} />}
           >
             Solicita información
           </Button>
@@ -288,7 +286,7 @@ export function SiteHeader() {
               </div>
             )}
 
-            <Button size="sm" variant="primary" href="/contacto" onClick={cerrarTodo} rightIcon={<Icon name="arrow-right" size={14} />}>
+            <Button size="sm" variant="primary" href="/contacto" onClick={cerrarTodo}>
               Solicita información
             </Button>
           </div>
@@ -318,7 +316,6 @@ function EnlaceEmpresa({ empresa, onNavigate }: { empresa: Empresa; onNavigate: 
         transition: "background var(--dur-fast) var(--ease-out)",
       }}
     >
-      <Icon name={empresa.icono} size={19} color="var(--brand-700)" stroke={1.4} />
       <span style={{ display: "flex", flexDirection: "column", gap: "3px", minWidth: 0 }}>
         <span
           style={{

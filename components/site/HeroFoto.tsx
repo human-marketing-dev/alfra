@@ -1,12 +1,14 @@
 /* Panel oscuro con fotografía opcional.
 
-   Una sola pieza para todo panel oscuro del sitio. En los heros
-   («dividida») la foto nunca lleva velo ni degradado: el texto vive en
-   un bloque azul marino sólido y la foto va limpia al lado, a sangre
-   hacia el borde derecho y bajo el header. Sólo la banda del último CTA
-   («fondo») pone la foto detrás del texto con velo. Envuelve el
-   contenido en `.is-dark`, así que la tipografía de adentro se invierte
-   sola. */
+   Una sola pieza para todo panel oscuro del sitio:
+   - «completa»: la foto (o el video) llena todo el hero, a lo ancho y
+     bajo el header transparente. Un degradado negro desde abajo a la
+     izquierda le da lectura al texto. Es el hero del inicio.
+   - «dividida»: texto en un bloque negro sólido y la foto limpia al
+     lado, a sangre hacia el borde derecho. Heros de las unidades.
+   - «fondo»: la foto detrás del texto con velo negro. Último CTA.
+   Los degradados y velos son siempre negro/gris, nunca azul. Envuelve el
+   contenido en `.is-dark`, así que la tipografía se invierte sola. */
 import React from "react";
 import Image from "next/image";
 import { DarkBackdrop } from "@/components/site/DarkBackdrop";
@@ -24,12 +26,8 @@ export interface HeroFotoProps {
   /** Ruta de un video (mp4). Va en el mismo lugar que la foto, que queda
       como respaldo mientras carga o si el archivo no existe. */
   video?: string;
-  /** "dividida": texto sobre azul marino sólido a la izquierda y la foto
-      limpia, sin velo, a la derecha (abajo en móvil). Es la de los heros.
-      "fondo": la foto ocupa todo el fondo con un velo azul marino; sólo
-      para la banda del último CTA. */
-  disposicion?: "dividida" | "fondo";
-  tone?: "forest" | "charcoal";
+  disposicion?: "completa" | "dividida" | "fondo";
+  tone?: "negro" | "grafito";
   /** El hero de página se mete bajo el header transparente. */
   bajoHeader?: boolean;
   priority?: boolean;
@@ -39,13 +37,21 @@ export interface HeroFotoProps {
   style?: React.CSSProperties;
 }
 
-const VELO = "linear-gradient(180deg, rgba(11,22,52,0.78) 0%, rgba(11,22,52,0.84) 100%)";
+const VELO = "linear-gradient(180deg, rgba(10,10,10,0.72) 0%, rgba(10,10,10,0.8) 100%)";
+
+/* Degradado del hero a pantalla completa: arriba, una sombra corta para
+   el header; abajo a la izquierda, donde va el texto, negro más denso. */
+const DEGRADADO_COMPLETA = [
+  "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 22%)",
+  "linear-gradient(0deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0) 75%)",
+  "linear-gradient(90deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 65%)",
+].join(", ");
 
 export function HeroFoto({
   foto,
   video,
   disposicion = "dividida",
-  tone = "forest",
+  tone = "negro",
   bajoHeader = false,
   priority = false,
   id,
@@ -68,6 +74,7 @@ export function HeroFoto({
           // más ancha que la columna. Se pide casi el ancho de la pantalla
           // para que en pantallas retina no se agrande una versión chica.
           sizes={disposicion === "dividida" ? "(max-width: 1080px) 100vw, 80vw" : "100vw"}
+          className={disposicion === "completa" ? "hf-hero-foto-lenta" : undefined}
           style={{ objectFit: "cover", objectPosition: foto.posicion ?? "60% 50%" }}
         />
       )}
@@ -85,6 +92,21 @@ export function HeroFoto({
         <DarkBackdrop tone={tone} />
         <div style={{ position: "relative" }}>{children}</div>
         {hayMedia && <div className="hf-hero-media">{media}</div>}
+      </section>
+    );
+  }
+
+  if (disposicion === "completa") {
+    return (
+      <section
+        id={id}
+        className={`is-dark hf-hero-completo ${className}`}
+        style={{ position: "relative", overflow: "hidden", marginTop: bajoHeader ? "-84px" : undefined, ...style }}
+      >
+        <DarkBackdrop tone={tone} />
+        {media}
+        <div aria-hidden style={{ position: "absolute", inset: 0, background: DEGRADADO_COMPLETA }} />
+        <div style={{ position: "relative" }}>{children}</div>
       </section>
     );
   }

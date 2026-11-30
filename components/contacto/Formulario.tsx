@@ -9,7 +9,6 @@ import React from "react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
-import { Icon } from "@/components/ui/Icon";
 import { EMPRESAS } from "@/lib/empresas";
 import { CONTACTO } from "@/lib/grupo";
 import { abrirCorreo } from "@/lib/correo";
@@ -70,19 +69,6 @@ export function Formulario() {
           gap: "var(--space-4)",
         }}
       >
-        <span
-          style={{
-            width: "48px",
-            height: "48px",
-            borderRadius: "999px",
-            background: "var(--brand-50)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <Icon name="check" size={22} color="var(--brand-700)" />
-        </span>
         <h2 className="t-h3">
           Gracias.
         </h2>
@@ -124,7 +110,6 @@ export function Formulario() {
         size="lg"
         fullWidth
         disabled={!destino}
-        rightIcon={<Icon name="arrow-right" size={16} />}
         style={{ marginTop: "var(--space-2)" }}
       >
         Enviar solicitud

@@ -2,11 +2,10 @@
 
    «completa» (landing): foto, frente, nombre, texto de tarjeta y salida.
    «compacta» (cierre de páginas): foto más baja, frente y nombre.
-   Sin foto cae en un bloque azul con el icono de la unidad. */
+   Sin foto queda un bloque gris liso. */
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Icon } from "@/components/ui/Icon";
 import type { Empresa } from "@/lib/empresas";
 import { conCursivas } from "@/lib/tipografia";
 
@@ -21,7 +20,7 @@ export function UnidadCard({ empresa, variante = "completa" }: { empresa: Empres
           position: "relative",
           aspectRatio: compacta ? "16 / 9" : "16 / 8",
           overflow: "hidden",
-          background: "var(--brand-700)",
+          background: "var(--neutral-200)",
         }}
       >
         {foto ? (
@@ -33,26 +32,7 @@ export function UnidadCard({ empresa, variante = "completa" }: { empresa: Empres
             sizes={compacta ? "(max-width: 720px) 100vw, 33vw" : "(max-width: 860px) 100vw, 50vw"}
             style={{ objectFit: "cover", objectPosition: foto.posicion ?? "60% 50%" }}
           />
-        ) : (
-          <div style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center" }}>
-            <Icon name={empresa.icono} size={40} color="var(--brand-300)" stroke={1.2} />
-          </div>
-        )}
-        <span
-          style={{
-            position: "absolute",
-            left: "var(--space-5)",
-            bottom: "var(--space-4)",
-            width: 44,
-            height: 44,
-            display: "grid",
-            placeItems: "center",
-            background: "var(--neutral-0)",
-            borderRadius: "var(--radius-xs)",
-          }}
-        >
-          <Icon name={empresa.icono} size={22} color="var(--brand-700)" stroke={1.5} />
-        </span>
+        ) : null}
       </div>
 
       <div
@@ -82,9 +62,6 @@ export function UnidadCard({ empresa, variante = "completa" }: { empresa: Empres
           }}
         >
           Conocer la unidad
-          <span className="hf-flecha" style={{ display: "inline-flex" }}>
-            <Icon name="arrow-right" size={15} />
-          </span>
         </span>
       </div>
     </Link>

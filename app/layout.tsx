@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -8,7 +9,17 @@ import { EMPRESAS, enLetras } from "@/lib/empresas";
 import { CONTACTO, GRUPO } from "@/lib/grupo";
 import { OG_BASE, SITE_URL } from "@/lib/sitio";
 
-/* Object Sans es la única familia del sitio. Sólo hay dos pesos
+/* Títulos: Cormorant Garamond (serif). Texto, etiquetas y botones:
+   Object Sans. `app/globals.css` mapea --font-display a Cormorant. */
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+/* Object Sans es la familia del texto. Sólo hay dos pesos
    (Regular y Heavy, con sus itálicas), así que cada archivo cubre un
    rango: 100–650 usa Regular y 651–900 usa Heavy. Así un `font-weight`
    de 500/600 no hace que el navegador simule negritas. `app/globals.css`
@@ -56,7 +67,7 @@ const ORGANIZACION = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={objectSans.variable}>
+    <html lang="es" className={`${objectSans.variable} ${cormorant.variable}`}>
       <body>
         <script
           type="application/ld+json"

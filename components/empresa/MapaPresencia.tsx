@@ -14,18 +14,17 @@ import React from "react";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { Map as MapaLibre, Marker } from "maplibre-gl";
 import type { Ubicacion } from "@/lib/empresas";
-import { Icon } from "@/components/ui/Icon";
 
 const ESTILO = "https://tiles.openfreemap.org/styles/positron";
 
 /* Capas de Positron que se tiñen con la paleta. Si el estilo cambia de
    nombres, simplemente no se tiñen: nada se rompe. */
 const TINTES: Array<[string, string, string]> = [
-  ["background", "background-color", "#F6F8FC"],
-  ["water", "fill-color", "#C9D8F2"],
-  ["landcover_wood", "fill-color", "#E8EEF6"],
-  ["park", "fill-color", "#E8EEF6"],
-  ["landuse_residential", "fill-color", "#EEF2F8"],
+  ["background", "background-color", "#F7F7F6"],
+  ["water", "fill-color", "#D9D9D6"],
+  ["landcover_wood", "fill-color", "#EDEDEB"],
+  ["park", "fill-color", "#EDEDEB"],
+  ["landuse_residential", "fill-color", "#F0F0EE"],
 ];
 
 export function MapaPresencia({ ubicaciones }: { ubicaciones: Ubicacion[] }) {
@@ -129,7 +128,6 @@ export function MapaPresencia({ ubicaciones }: { ubicaciones: Ubicacion[] }) {
                   {u.detalle ? ` · ${u.detalle}` : ""}
                 </span>
               </span>
-              <Icon name="map-pin" size={18} color="var(--brand-700)" />
             </button>
           </li>
         ))}
@@ -145,14 +143,13 @@ export function MapaPresencia({ ubicaciones }: { ubicaciones: Ubicacion[] }) {
               inset: 0,
               display: "grid",
               placeItems: "center",
-              background: "var(--brand-950)",
+              background: "var(--neutral-950)",
               opacity: estado === "cargando" ? 0.92 : 1,
               pointerEvents: estado === "error" ? "auto" : "none",
               transition: "opacity var(--dur-slow) var(--ease-out)",
             }}
           >
             <span style={{ display: "flex", alignItems: "center", gap: "10px" }} className="t-label">
-              <Icon name="map-pin" size={18} color="var(--brand-300)" />
               {estado === "cargando" ? "Cargando mapa" : ubicaciones.map((u) => u.nombre).join(" · ")}
             </span>
           </div>

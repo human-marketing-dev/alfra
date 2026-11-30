@@ -2,7 +2,6 @@
    Las capacidades de la unidad como tarjetas numeradas. La retícula se
    ajusta a cuántas son (3 o 4). Sin servicios confirmados, no se pinta. */
 import React from "react";
-import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { enLetras, type Empresa } from "@/lib/empresas";
 import { conCursivas } from "@/lib/tipografia";
@@ -44,18 +43,6 @@ export function Servicios({ empresa }: { empresa: Empresa }) {
               >
                 <span className="t-stat" style={{ fontSize: "var(--fs-h3)", color: "var(--text-accent)" }}>
                   {String(i + 1).padStart(2, "0")}
-                </span>
-                <span
-                  style={{
-                    width: 36,
-                    height: 36,
-                    display: "grid",
-                    placeItems: "center",
-                    borderRadius: "var(--radius-xs)",
-                    background: "var(--brand-50)",
-                  }}
-                >
-                  <Icon name="check" size={16} color="var(--brand-700)" />
                 </span>
               </div>
               <h3 className="t-h4">{conCursivas(s.titulo)}</h3>
