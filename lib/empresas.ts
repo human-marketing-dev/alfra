@@ -306,7 +306,7 @@ export const EMPRESAS: Empresa[] = [
       quien: "Family offices y patrimonios familiares que buscan construir o diversificar un portafolio inmobiliario.",
       busca: "Rendimiento con respaldo, visibilidad de cada activo y claridad sobre el horizonte.",
       promesa:
-        "Construimos tu portafolio inmobiliario | con la lectura de mercado y la capacidad de ejecución de todo el grupo.",
+        "Construimos y administramos tu portafolio inmobiliario | con la lectura de mercado y la capacidad de ejecución de todo el grupo.",
     },
     // «confirmar» — esquemas, ticket de entrada, horizontes de referencia.
     pruebas: [],
