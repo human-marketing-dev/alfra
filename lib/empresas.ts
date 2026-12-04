@@ -109,6 +109,8 @@ export interface Empresa {
    */
   presencia?: { ubicaciones: Ubicacion[] };
   heroImagen?: { src: string; alt: string; /** object-position; por defecto "60% 50%". */ posicion?: string };
+  /** Video de fondo del hero (mp4 H.264 sin audio, en public/video/). La foto queda de respaldo. */
+  heroVideo?: string;
   /**
    * La empresa tiene su propia ruta en `app/empresas/<slug>/`, con brief y
    * estructura propios, en lugar de la plantilla compartida de `[slug]`.
@@ -208,6 +210,7 @@ export const EMPRESAS: Empresa[] = [
     ],
     icono: "hard-hat",
     presencia: PRESENCIA_GRUPO,
+    heroVideo: "/video/hero-desarrollo-industrial.mp4",
     // Retocada: se borraron las rotulaciones del aliado en grúa y pilotera.
     heroImagen: {
       src: "/fotos/hero-desarrollo-industrial.webp",

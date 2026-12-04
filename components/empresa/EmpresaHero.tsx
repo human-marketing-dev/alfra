@@ -13,7 +13,7 @@ import { conCursivas, dosPesos } from "@/lib/tipografia";
 
 export function EmpresaHero({ empresa }: { empresa: Empresa }) {
   return (
-    <HeroFoto disposicion="completa" foto={empresa.heroImagen} bajoHeader priority>
+    <HeroFoto disposicion="completa" foto={empresa.heroImagen} video={empresa.heroVideo} bajoHeader priority>
       <div
         className="hf-container hf-hero-pantalla"
         style={{ paddingTop: "var(--hero-top)", paddingBottom: "var(--hero-bottom)" }}
