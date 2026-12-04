@@ -1,8 +1,8 @@
 /* Página de contacto.
 
    Es la ruta única para quien llega sin destino definido: recoge la
-   solicitud, la clasifica por frente del sector y de ahí sale la
-   conexión con la unidad que la ejecuta. */
+   solicitud y en la primera conversación se define la unidad que la
+   ejecuta. */
 import type { Metadata } from "next";
 import { EncabezadoPagina } from "@/components/site/EncabezadoPagina";
 import { Formulario } from "@/components/contacto/Formulario";
@@ -33,8 +33,8 @@ export default function Page() {
               Cuéntanos qué <strong>tienes en mente.</strong>
             </h2>
             <p className="t-lead measure-sm" style={{ marginTop: "var(--gap-title)", marginBottom: "var(--gap-actions)" }}>
-              Marca el frente que más se parece a tu proyecto y la solicitud llega a la unidad que lo atiende. Si no es
-              claro cuál, deja la opción abierta y lo resolvemos en la primera conversación.
+              Déjanos tus datos y te buscamos. En la primera conversación definimos qué unidad del grupo atiende tu
+              proyecto.
             </p>
             <DatosDirectos />
           </div>

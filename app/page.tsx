@@ -15,7 +15,7 @@ export default function Page() {
       <Grupo />
       <Pilares />
       <Empresas />
-      <Cierre foto={empresaPorSlug("alfra-capital")?.heroImagen} />
+      <Cierre foto={empresaPorSlug("alfra-capital")?.heroImagen} origen="Inicio" />
     </>
   );
 }

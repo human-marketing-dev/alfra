@@ -52,7 +52,7 @@ export default async function Page({ params }: PageProps<"/unidades/[slug]">) {
       <Audiencia empresa={empresa} />
       <Presencia empresa={empresa} fondo={empresa.argumentoCentral ? "var(--bg-page-alt)" : "var(--bg-page)"} />
       <OtrasEmpresas excluir={empresa.slug} fondo={empresa.argumentoCentral ? "var(--bg-page)" : "var(--bg-page-alt)"} />
-      <Cierre />
+      <Cierre origen={empresa.nombre} />
     </>
   );
 }

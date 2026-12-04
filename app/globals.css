@@ -367,6 +367,19 @@
    encima a otra cosa (menú desplegable, panel sobre una foto). */
 .hf-panel { background: var(--surface); box-shadow: inset 0 0 0 1px var(--border-hair); }
 .hf-flotante { background: var(--surface); box-shadow: inset 0 0 0 1px var(--border-hair), var(--shadow-lg); }
+/* Un panel es siempre blanco: dentro de `.is-dark` (el formulario del
+   último CTA) recupera los colores de fondo claro. */
+.is-dark .hf-panel,
+.is-dark .hf-flotante {
+  --c-strong: var(--text-strong);
+  --c-body:   var(--text-body);
+  --c-muted:  var(--text-muted);
+  --c-accent: var(--text-accent);
+  --c-destacado: var(--brand-700);
+  --c-brand:  var(--text-brand);
+  --c-line:   var(--border-hair);
+  color: var(--c-body);
+}
 
 
 /* Entrada del hero al cargar la página. */

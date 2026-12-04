@@ -1,15 +1,16 @@
 "use client";
 
-/* Formulario de la página de contacto.
+/* Formulario de contacto. Es el mismo en la página de contacto y en el
+   último CTA del inicio y de cada unidad: nombre, correo y teléfono.
 
-   La entrega la resuelve `abrirCorreo` (lib/correo.ts). Mientras
-   `CONTACTO.correo` siga marcado «confirmar» en lib/grupo.ts, el
-   formulario no tiene destino y el envío queda deshabilitado. */
+   `origen` dice desde qué página llega la solicitud (por ejemplo, el
+   nombre de la unidad) y viaja en el correo; no se le pregunta al
+   visitante. La entrega la resuelve `abrirCorreo` (lib/correo.ts).
+   Mientras `CONTACTO.correo` siga marcado «confirmar» en lib/grupo.ts,
+   el formulario no tiene destino y el envío queda deshabilitado. */
 import React from "react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { Select } from "@/components/ui/Select";
-import { EMPRESAS } from "@/lib/empresas";
 import { CONTACTO } from "@/lib/grupo";
 import { abrirCorreo } from "@/lib/correo";
 
@@ -20,17 +21,9 @@ const CAMPOS = [
   ["nombre", "Nombre"],
   ["correo", "Correo"],
   ["telefono", "Teléfono"],
-  ["empresa", "Empresa"],
-  ["interes", "Qué necesita"],
-  ["mensaje", "Mensaje"],
 ] as const;
 
-const OPCIONES = [
-  { value: "", label: "Aún no lo sé — oriéntenme" },
-  ...EMPRESAS.map((e) => ({ value: e.slug, label: `${e.frente} — ${e.nombre}` })),
-];
-
-export function Formulario() {
+export function Formulario({ origen = "Contacto" }: { origen?: string }) {
   const [enviado, setEnviado] = React.useState(false);
   const destino = CONTACTO.correo;
 
@@ -39,16 +32,15 @@ export function Formulario() {
     if (!destino) return;
 
     const datos = new FormData(e.currentTarget);
-    const linea = (clave: string) => {
-      const slug = String(datos.get(clave) ?? "").trim();
-      if (clave !== "interes") return slug;
-      return OPCIONES.find((o) => o.value === slug)?.label ?? "";
-    };
+    const valor = (clave: string) => String(datos.get(clave) ?? "").trim();
 
     abrirCorreo(
       destino,
-      `Nueva solicitud desde ${DOMINIO} — ${linea("nombre") || "sin nombre"}`,
-      CAMPOS.map(([clave, etiqueta]) => [etiqueta, linea(clave)] as [string, string]),
+      `Nueva solicitud desde ${DOMINIO} — ${valor("nombre") || "sin nombre"}`,
+      [
+        ...CAMPOS.map(([clave, etiqueta]) => [etiqueta, valor(clave)] as [string, string]),
+        ["Página", origen],
+      ],
     );
     setEnviado(true);
   }
@@ -59,7 +51,6 @@ export function Formulario() {
         className="hf-panel"
         style={{
           padding: "var(--pad-card)",
-          minHeight: "420px",
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
@@ -94,12 +85,7 @@ export function Formulario() {
     >
       <Input label="Nombre" name="nombre" placeholder="Tu nombre completo" autoComplete="name" required />
       <Input label="Correo" name="correo" type="email" placeholder="tu@correo.com" autoComplete="email" required />
-      <div className="hf-grid-2" style={{ gap: "var(--space-4)" }}>
-        <Input label="Teléfono" name="telefono" type="tel" placeholder="Opcional" autoComplete="tel" />
-        <Input label="Empresa" name="empresa" placeholder="Opcional" autoComplete="organization" />
-      </div>
-      <Select label="Qué necesitas" name="interes" options={OPCIONES} />
-      <Input label="Mensaje" name="mensaje" as="textarea" rows={5} placeholder="Cuéntanos qué proyecto tienes en mente…" />
+      <Input label="Teléfono" name="telefono" type="tel" placeholder="Opcional" autoComplete="tel" />
 
       <Button
         variant="primary"
