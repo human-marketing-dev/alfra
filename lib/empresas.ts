@@ -312,6 +312,7 @@ export const EMPRESAS: Empresa[] = [
     pruebas: [],
     icono: "trending-up",
     presencia: PRESENCIA_GRUPO,
+    heroVideo: "/video/hero-capital.mp4",
     heroImagen: {
       src: "/fotos/hero-capital.webp",
       alt: "Torre residencial vista desde abajo, entre árboles",
