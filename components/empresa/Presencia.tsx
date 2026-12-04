@@ -18,7 +18,7 @@ export function Presencia({ empresa, fondo }: { empresa: Empresa; fondo: string 
           eyebrow="Presencia"
           title="Dónde | operamos."
           layout="split"
-          lead={`Las zonas donde ${empresa.nombreCorto} tiene operación hoy.`}
+          lead="Las zonas del área metropolitana de Monterrey donde opera el grupo hoy."
         />
         <div style={{ marginTop: "var(--gap-block)" }}>
           <MapaPresencia ubicaciones={ubicaciones} />

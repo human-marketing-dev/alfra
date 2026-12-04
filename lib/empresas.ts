@@ -50,6 +50,23 @@ export interface Ubicacion {
   detalle?: string;
 }
 
+/** Mapa de presencia del grupo: el mismo en las cuatro unidades.
+ *  APROXIMADAS — coordenadas estimadas a ojo desde el mapa de zonas de
+ *  ALFRA Industrial (dic 2026); no hay direcciones. «confirmar» con las
+ *  ubicaciones reales y sustituir aquí. */
+export const PRESENCIA_GRUPO: { ubicaciones: Ubicacion[] } = {
+  ubicaciones: [
+    { nombre: "Monterrey", zona: "Área metropolitana, N.L.", coords: [-100.3161, 25.6866], detalle: "Sede del grupo" },
+    { nombre: "Santa Catarina", zona: "Santa Catarina, N.L.", coords: [-100.4580, 25.6780] },
+    { nombre: "García", zona: "García, N.L.", coords: [-100.5600, 25.7950] },
+    { nombre: "Escobedo", zona: "General Escobedo, N.L.", coords: [-100.3300, 25.8000] },
+    { nombre: "Salinas Victoria", zona: "Salinas Victoria, N.L.", coords: [-100.3000, 25.9300] },
+    { nombre: "Santa Rosa", zona: "Apodaca, N.L.", coords: [-100.2150, 25.8200] },
+    { nombre: "Aeropuerto", zona: "Apodaca, N.L.", coords: [-100.1100, 25.7750] },
+    { nombre: "Juárez", zona: "Juárez, N.L.", coords: [-100.0950, 25.6300] },
+  ],
+};
+
 export interface Empresa {
   slug: string;
   /** Nombre completo — primera mención (Brief Maestro §4). */
@@ -141,13 +158,7 @@ export const EMPRESAS: Empresa[] = [
     // «confirmar» — tamaño de inventario, desarrolladores, operaciones cerradas.
     pruebas: [],
     icono: "key",
-    // EJEMPLO — «confirmar»: ubicaciones provisionales hasta que ALFRA
-    // entregue las reales de esta unidad.
-    presencia: {
-      ubicaciones: [
-        { nombre: "Monterrey", zona: "Área metropolitana, N.L.", coords: [-100.3161, 25.6866], detalle: "Sede del grupo" },
-      ],
-    },
+    presencia: PRESENCIA_GRUPO,
     heroImagen: {
       src: "/fotos/hero-asesores-inmobiliarios.webp",
       alt: "Edificio residencial blanco con balcones, visto desde abajo",
@@ -196,13 +207,7 @@ export const EMPRESAS: Empresa[] = [
       "Control total de la obra",
     ],
     icono: "hard-hat",
-    // EJEMPLO — «confirmar»: ubicaciones provisionales hasta que ALFRA
-    // entregue las reales de esta unidad.
-    presencia: {
-      ubicaciones: [
-        { nombre: "Monterrey", zona: "Área metropolitana, N.L.", coords: [-100.3161, 25.6866], detalle: "Sede del grupo" },
-      ],
-    },
+    presencia: PRESENCIA_GRUPO,
     // Retocada: se borraron las rotulaciones del aliado en grúa y pilotera.
     heroImagen: {
       src: "/fotos/hero-desarrollo-industrial.webp",
@@ -258,15 +263,7 @@ export const EMPRESAS: Empresa[] = [
     // «confirmar» — casas construidas que ALFRA pueda comunicar como propias.
     pruebas: [],
     icono: "home",
-    // EJEMPLO — «confirmar»: el brief §10 menciona el sur de Monterrey sobre
-    // Carretera Nacional; ubicaciones provisionales hasta que ALFRA
-    // entregue las reales de esta unidad.
-    presencia: {
-      ubicaciones: [
-        { nombre: "Carretera Nacional", zona: "Sur de Monterrey, N.L.", coords: [-100.2387, 25.5452], detalle: "Zona de desarrollo" },
-        { nombre: "Monterrey", zona: "Área metropolitana, N.L.", coords: [-100.3161, 25.6866], detalle: "Sede del grupo" },
-      ],
-    },
+    presencia: PRESENCIA_GRUPO,
     heroImagen: {
       src: "/fotos/hero-desarrollo-residencial.webp",
       alt: "Casa residencial contemporánea de dos niveles con fachada blanca y piedra gris",
@@ -311,13 +308,7 @@ export const EMPRESAS: Empresa[] = [
     // «confirmar» — esquemas, ticket de entrada, horizontes de referencia.
     pruebas: [],
     icono: "trending-up",
-    // EJEMPLO — «confirmar»: ubicaciones provisionales hasta que ALFRA
-    // entregue las reales de esta unidad.
-    presencia: {
-      ubicaciones: [
-        { nombre: "Monterrey", zona: "Área metropolitana, N.L.", coords: [-100.3161, 25.6866], detalle: "Sede del grupo" },
-      ],
-    },
+    presencia: PRESENCIA_GRUPO,
     heroImagen: {
       src: "/fotos/hero-capital.webp",
       alt: "Torre residencial vista desde abajo, entre árboles",
