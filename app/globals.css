@@ -525,11 +525,13 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--gap-grid);
+  grid-auto-rows: 1fr; /* todas las zonas miden lo mismo */
   align-content: start;
   border-top: 1px solid var(--border-hair);
 }
 .hf-presencia-item {
   width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
   gap: var(--space-4);
@@ -602,8 +604,9 @@
   .hf-presencia-item { padding: var(--space-4) var(--space-3); gap: var(--space-3); }
 }
 @media (max-width: 560px) {
-  /* En dos columnas angostas el número va arriba del nombre. */
-  .hf-presencia-item { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+  /* En móvil el mapa va arriba y no depende del alto de la lista: una
+     sola columna, todas las zonas del mismo alto. */
+  .hf-presencia-lista { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Pilares: foto limpia a la izquierda y los tres pilares a la derecha. */

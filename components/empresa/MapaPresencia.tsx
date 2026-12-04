@@ -12,7 +12,7 @@
    respaldo y la lista sigue sirviendo. */
 import React from "react";
 import "maplibre-gl/dist/maplibre-gl.css";
-import type { Map as MapaLibre, Marker } from "maplibre-gl";
+import type { Map as MapaLibre, Marker, LngLatBoundsLike } from "maplibre-gl";
 import type { Ubicacion } from "@/lib/empresas";
 
 const ESTILO = "https://tiles.openfreemap.org/styles/positron";
@@ -31,7 +31,9 @@ export function MapaPresencia({ ubicaciones }: { ubicaciones: Ubicacion[] }) {
   const contenedor = React.useRef<HTMLDivElement>(null);
   const mapa = React.useRef<MapaLibre | null>(null);
   const pines = React.useRef<Marker[]>([]);
-  const [activa, setActiva] = React.useState(0);
+  // null = vista general con todas las zonas; un índice = zona activa.
+  const [activa, setActiva] = React.useState<number | null>(null);
+  const general = React.useRef<LngLatBoundsLike | null>(null);
   const [estado, setEstado] = React.useState<"cargando" | "listo" | "error">("cargando");
 
   React.useEffect(() => {
@@ -69,6 +71,7 @@ export function MapaPresencia({ ubicaciones }: { ubicaciones: Ubicacion[] }) {
           if (ubicaciones.length > 1) {
             const caja = new LngLatBounds();
             ubicaciones.forEach((u) => caja.extend(u.coords));
+            general.current = caja;
             m.fitBounds(caja, { padding: 80, maxZoom: 11, duration: 0 });
           }
           if (vivo) setEstado("listo");
@@ -83,7 +86,7 @@ export function MapaPresencia({ ubicaciones }: { ubicaciones: Ubicacion[] }) {
           el.className = "hf-pin";
           el.setAttribute("aria-label", `${u.nombre}, ${u.zona}`);
           el.innerHTML = `<span class="hf-pin-punto"></span><span class="hf-pin-nombre">${u.nombre}</span>`;
-          el.addEventListener("click", () => setActiva(i));
+          el.addEventListener("click", () => setActiva((a) => (a === i ? null : i)));
           return new Marker({ element: el, anchor: "left", offset: [-9, 0] }).setLngLat(u.coords).addTo(m);
         });
       } catch {
@@ -100,12 +103,16 @@ export function MapaPresencia({ ubicaciones }: { ubicaciones: Ubicacion[] }) {
     };
   }, [ubicaciones]);
 
-  // La ubicación activa: marcador resaltado y vuelo del mapa.
+  // Al cargar se ven todas las zonas. Al elegir una, el mapa se acerca;
+  // al volver a pulsarla, regresa a la vista general.
   React.useEffect(() => {
     pines.current.forEach((p, i) => p.getElement().classList.toggle("is-activa", i === activa));
     const m = mapa.current;
-    if (m && estado === "listo" && ubicaciones.length > 1) {
-      m.flyTo({ center: ubicaciones[activa].coords, zoom: 10.5, speed: 0.9, essential: true });
+    if (!m || estado !== "listo") return;
+    if (activa !== null) {
+      m.flyTo({ center: ubicaciones[activa].coords, zoom: 12, speed: 0.9, essential: true });
+    } else if (general.current) {
+      m.fitBounds(general.current, { padding: 80, maxZoom: 11, speed: 0.9, essential: true });
     }
   }, [activa, estado, ubicaciones]);
 
@@ -117,7 +124,7 @@ export function MapaPresencia({ ubicaciones }: { ubicaciones: Ubicacion[] }) {
             <button
               type="button"
               className={`hf-presencia-item${i === activa ? " is-activa" : ""}`}
-              onClick={() => setActiva(i)}
+              onClick={() => setActiva((a) => (a === i ? null : i))}
               aria-pressed={i === activa}
             >
               <span className="t-label t-accent">{String(i + 1).padStart(2, "0")}</span>

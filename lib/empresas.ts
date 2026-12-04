@@ -56,7 +56,7 @@ export interface Ubicacion {
  *  ubicaciones reales y sustituir aquí. */
 export const PRESENCIA_GRUPO: { ubicaciones: Ubicacion[] } = {
   ubicaciones: [
-    { nombre: "Monterrey", zona: "Área metropolitana, N.L.", coords: [-100.3161, 25.6866], detalle: "Sede del grupo" },
+    { nombre: "Monterrey", zona: "Sede del grupo", coords: [-100.3161, 25.6866] },
     { nombre: "Santa Catarina", zona: "Santa Catarina, N.L.", coords: [-100.4580, 25.6780] },
     { nombre: "García", zona: "García, N.L.", coords: [-100.5600, 25.7950] },
     { nombre: "Escobedo", zona: "General Escobedo, N.L.", coords: [-100.3300, 25.8000] },
