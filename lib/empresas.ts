@@ -273,6 +273,7 @@ export const EMPRESAS: Empresa[] = [
     pruebas: [],
     icono: "home",
     presencia: PRESENCIA_GRUPO,
+    heroVideo: "/video/hero-residencial.mp4",
     heroImagen: {
       src: "/fotos/hero-desarrollo-residencial.webp",
       alt: "Casa residencial contemporánea de dos niveles con fachada blanca y piedra gris",
