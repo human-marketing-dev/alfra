@@ -109,6 +109,12 @@ export interface Empresa {
    */
   presencia?: { ubicaciones: Ubicacion[] };
   heroImagen?: { src: string; alt: string; /** object-position; por defecto "60% 50%". */ posicion?: string };
+  /**
+   * Foto propia de la tarjeta de la unidad (inicio y «otras unidades»).
+   * Sin ella, la tarjeta usa la foto del hero. Se sirve tal cual, sin
+   * recomprimir, para no perder calidad.
+   */
+  tarjetaImagen?: { src: string; /** object-position; por defecto "50% 50%". */ posicion?: string };
   /** Video de fondo del hero (mp4 H.264 sin audio, en public/video/). La foto queda de respaldo. */
   heroVideo?: string;
   /**
@@ -313,6 +319,7 @@ export const EMPRESAS: Empresa[] = [
     icono: "trending-up",
     presencia: PRESENCIA_GRUPO,
     heroVideo: "/video/hero-capital.mp4",
+    tarjetaImagen: { src: "/fotos/tarjeta-capital.webp" },
     heroImagen: {
       src: "/fotos/hero-capital.webp",
       alt: "Torre residencial vista desde abajo, entre árboles",

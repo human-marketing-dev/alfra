@@ -11,7 +11,12 @@ import { conCursivas } from "@/lib/tipografia";
 
 export function UnidadCard({ empresa, variante = "completa" }: { empresa: Empresa; variante?: "completa" | "compacta" }) {
   const compacta = variante === "compacta";
-  const foto = empresa.heroImagen;
+  // La foto propia de tarjeta se sirve tal cual (sin recomprimir); si no
+  // hay, se usa la del hero optimizada por next/image.
+  const propia = empresa.tarjetaImagen;
+  const foto = propia
+    ? { src: propia.src, posicion: propia.posicion ?? "50% 50%" }
+    : empresa.heroImagen;
 
   return (
     <Link href={`/unidades/${empresa.slug}`} className="hf-card">
@@ -29,6 +34,7 @@ export function UnidadCard({ empresa, variante = "completa" }: { empresa: Empres
             alt=""
             fill
             quality={90}
+            unoptimized={Boolean(propia)}
             sizes={compacta ? "(max-width: 720px) 100vw, 33vw" : "(max-width: 860px) 100vw, 50vw"}
             style={{ objectFit: "cover", objectPosition: foto.posicion ?? "60% 50%" }}
           />
