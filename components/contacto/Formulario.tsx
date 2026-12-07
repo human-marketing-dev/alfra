@@ -1,7 +1,8 @@
 "use client";
 
 /* Formulario de contacto. Es el mismo en la página de contacto y en el
-   último CTA del inicio y de cada unidad: nombre, correo y teléfono.
+   último CTA del inicio y de cada unidad: nombre, correo, teléfono
+   (opcional) y mensaje.
 
    `origen` dice desde qué página llega la solicitud (por ejemplo, el
    nombre de la unidad) y viaja en el correo; no se le pregunta al
@@ -21,6 +22,7 @@ const CAMPOS = [
   ["nombre", "Nombre"],
   ["correo", "Correo"],
   ["telefono", "Teléfono"],
+  ["mensaje", "Mensaje"],
 ] as const;
 
 export function Formulario({ origen = "Contacto" }: { origen?: string }) {
@@ -86,6 +88,13 @@ export function Formulario({ origen = "Contacto" }: { origen?: string }) {
       <Input label="Nombre" name="nombre" placeholder="Tu nombre completo" autoComplete="name" required />
       <Input label="Correo" name="correo" type="email" placeholder="tu@correo.com" autoComplete="email" required />
       <Input label="Teléfono" name="telefono" type="tel" placeholder="Opcional" autoComplete="tel" />
+      <Input
+        label="Mensaje"
+        name="mensaje"
+        as="textarea"
+        placeholder="Cuéntanos qué proyecto tienes en mente…"
+        required
+      />
 
       <Button
         variant="primary"
