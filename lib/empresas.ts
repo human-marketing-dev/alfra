@@ -285,6 +285,11 @@ export const EMPRESAS: Empresa[] = [
     icono: "home",
     presencia: PRESENCIA_GRUPO,
     heroVideo: "/video/hero-residencial.mp4",
+    audienciaImagen: {
+      src: "/fotos/audiencia-residencial.webp",
+      alt: "Hilera de casas residenciales de dos plantas en un fraccionamiento",
+      posicion: "50% 45%",
+    },
     heroImagen: {
       src: "/fotos/hero-desarrollo-residencial.webp",
       alt: "Casa residencial contemporánea de dos niveles con fachada blanca y piedra gris",
