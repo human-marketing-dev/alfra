@@ -19,6 +19,8 @@ export interface FotoFondo {
   alt: string;
   /** object-position de la foto. */
   posicion?: string;
+  /** Servir el archivo tal cual, sin que next/image lo recomprima. */
+  original?: boolean;
 }
 
 export interface HeroFotoProps {
@@ -69,6 +71,7 @@ export function HeroFoto({
           fill
           priority={priority}
           quality={90}
+          unoptimized={foto.original}
           // En el hero dividido la foto llena una columna alta y angosta:
           // con object-fit: cover se escala por la altura, así que se ve
           // más ancha que la columna. Se pide casi el ancho de la pantalla

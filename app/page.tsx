@@ -6,7 +6,6 @@ import { Grupo } from "@/components/landing/Grupo";
 import { Empresas } from "@/components/landing/Empresas";
 import { Pilares } from "@/components/landing/Pilares";
 import { Cierre } from "@/components/landing/Cierre";
-import { empresaPorSlug } from "@/lib/empresas";
 
 export default function Page() {
   return (
@@ -15,7 +14,10 @@ export default function Page() {
       <Grupo />
       <Pilares />
       <Empresas />
-      <Cierre foto={empresaPorSlug("alfra-capital")?.heroImagen} origen="Inicio" />
+      <Cierre
+        foto={{ src: "/fotos/cierre-inicio.webp", alt: "Vista aérea de una perforadora trabajando en obra", original: true }}
+        origen="Inicio"
+      />
     </>
   );
 }
