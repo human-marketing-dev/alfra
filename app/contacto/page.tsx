@@ -8,6 +8,7 @@ import { EncabezadoPagina } from "@/components/site/EncabezadoPagina";
 import { Formulario } from "@/components/contacto/Formulario";
 import { DatosDirectos } from "@/components/contacto/DatosDirectos";
 import { OtrasEmpresas } from "@/components/empresa/OtrasEmpresas";
+import { jsonLd, schemaContacto } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Contacto",
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schemaContacto()) }} />
       <EncabezadoPagina eyebrow="Contacto" titulo="Solicita | información.">
         <p className="t-lead measure">
           Cuéntanos qué proyecto tienes en mente y te conectamos con la unidad del grupo que lo resuelve. Si todavía no

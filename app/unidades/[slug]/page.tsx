@@ -13,6 +13,7 @@ import { Audiencia } from "@/components/empresa/Audiencia";
 import { Presencia } from "@/components/empresa/Presencia";
 import { OtrasEmpresas } from "@/components/empresa/OtrasEmpresas";
 import { Cierre } from "@/components/landing/Cierre";
+import { jsonLd, schemaUnidad } from "@/lib/schema";
 
 // Las unidades con página propia tienen su propia ruta estática y no
 // pasan por esta plantilla.
@@ -46,6 +47,7 @@ export default async function Page({ params }: PageProps<"/unidades/[slug]">) {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schemaUnidad(empresa)) }} />
       <EmpresaHero empresa={empresa} />
       <Argumento empresa={empresa} />
       <Servicios empresa={empresa} />

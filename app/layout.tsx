@@ -6,7 +6,8 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { Reveal } from "@/components/site/Reveal";
 import { EMPRESAS, enLetras } from "@/lib/empresas";
-import { CONTACTO, GRUPO } from "@/lib/grupo";
+import { GRUPO } from "@/lib/grupo";
+import { jsonLd, schemaGrupo } from "@/lib/schema";
 import { OG_BASE, SITE_URL } from "@/lib/sitio";
 
 /* Títulos: Cormorant Garamond (serif). Texto, etiquetas y botones:
@@ -51,19 +52,7 @@ export const metadata: Metadata = {
   description: DESCRIPCION,
 };
 
-/* Datos estructurados (schema.org) de la organización. */
-const ORGANIZACION = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: GRUPO.nombre,
-  url: SITE_URL,
-  logo: `${SITE_URL}/icon.png`,
-  description: DESCRIPCION,
-  address: { "@type": "PostalAddress", addressLocality: "Monterrey", addressRegion: "Nuevo León", addressCountry: "MX" },
-  ...(CONTACTO.correo ? { email: CONTACTO.correo } : {}),
-  ...(CONTACTO.telefono ? { telephone: CONTACTO.telefono } : {}),
-  subOrganization: EMPRESAS.map((e) => ({ "@type": "Organization", name: e.nombre, url: `${SITE_URL}/unidades/${e.slug}` })),
-};
+const SCHEMA_GRUPO = schemaGrupo(EMPRESAS, DESCRIPCION);
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -71,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZACION).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(SCHEMA_GRUPO) }}
         />
         <SiteHeader />
         <main>{children}</main>

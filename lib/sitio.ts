@@ -1,12 +1,7 @@
 /* URL pública del sitio, para metadatos, sitemap y robots.
-   Se toma de NEXT_PUBLIC_SITE_URL (p. ej. https://alfra.mx). En Vercel,
-   si no está definida, se usa el dominio de producción del proyecto. */
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000")
-).replace(/\/$/, "");
+   Por defecto es el dominio real; NEXT_PUBLIC_SITE_URL sólo hace falta
+   para apuntar a otro (p. ej. un entorno de pruebas). */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://alfragrupoinmobiliario.com").replace(/\/$/, "");
 
 /** Base de Open Graph compartida; cada página la extiende. */
 export const OG_BASE = {
