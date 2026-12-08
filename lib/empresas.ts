@@ -167,6 +167,7 @@ export const EMPRESAS: Empresa[] = [
     pruebas: [],
     icono: "key",
     presencia: PRESENCIA_GRUPO,
+    heroVideo: "/video/hero-asesores.mp4",
     heroImagen: {
       src: "/fotos/hero-asesores-inmobiliarios.webp",
       alt: "Edificio residencial blanco con balcones, visto desde abajo",
