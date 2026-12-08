@@ -229,6 +229,12 @@ export const EMPRESAS: Empresa[] = [
     presencia: PRESENCIA_GRUPO,
     heroVideo: "/video/hero-desarrollo-industrial.mp4",
     // Retocada: se borraron las rotulaciones del aliado en grúa y pilotera.
+    tarjetaImagen: { src: "/fotos/industrial-maquinaria.webp" },
+    audienciaImagen: {
+      src: "/fotos/industrial-maquinaria.webp",
+      alt: "Maquinaria de cimentación y excavación en un terreno industrial",
+      posicion: "55% 50%",
+    },
     heroImagen: {
       src: "/fotos/hero-desarrollo-industrial.webp",
       alt: "Obra de cimentación profunda con grúa y piloteadora en Monterrey",
