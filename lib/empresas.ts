@@ -332,6 +332,10 @@ export const EMPRESAS: Empresa[] = [
     presencia: PRESENCIA_GRUPO,
     heroVideo: "/video/hero-capital.mp4",
     tarjetaImagen: { src: "/fotos/tarjeta-capital.webp" },
+    audienciaImagen: {
+      src: "/fotos/audiencia-capital.webp",
+      alt: "Vista aérea de un parque industrial",
+    },
     heroImagen: {
       src: "/fotos/hero-capital.webp",
       alt: "Torre residencial vista desde abajo, entre árboles",
