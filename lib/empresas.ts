@@ -291,6 +291,7 @@ export const EMPRESAS: Empresa[] = [
     icono: "home",
     presencia: PRESENCIA_GRUPO,
     heroVideo: "/video/hero-residencial.mp4",
+    tarjetaImagen: { src: "/fotos/audiencia-residencial.webp", posicion: "50% 55%" },
     audienciaImagen: {
       src: "/fotos/audiencia-residencial.webp",
       alt: "Hilera de casas residenciales de dos plantas en un fraccionamiento",
