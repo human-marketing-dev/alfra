@@ -115,6 +115,11 @@ export interface Empresa {
    * recomprimir, para no perder calidad.
    */
   tarjetaImagen?: { src: string; /** object-position; por defecto "50% 50%". */ posicion?: string };
+  /**
+   * Foto propia de la sección «A quién sirve». Sin ella, se usa la del
+   * hero. Se sirve tal cual, sin recomprimir.
+   */
+  audienciaImagen?: { src: string; alt: string; /** object-position; por defecto "50% 50%". */ posicion?: string };
   /** Video de fondo del hero (mp4 H.264 sin audio, en public/video/). La foto queda de respaldo. */
   heroVideo?: string;
   /**
@@ -169,6 +174,10 @@ export const EMPRESAS: Empresa[] = [
     presencia: PRESENCIA_GRUPO,
     heroVideo: "/video/hero-asesores.mp4",
     tarjetaImagen: { src: "/fotos/tarjeta-asesores.webp" },
+    audienciaImagen: {
+      src: "/fotos/audiencia-asesores.webp",
+      alt: "Vista aérea de una residencia moderna en construcción",
+    },
     heroImagen: {
       src: "/fotos/hero-asesores-inmobiliarios.webp",
       alt: "Edificio residencial blanco con balcones, visto desde abajo",

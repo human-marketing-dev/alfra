@@ -11,7 +11,10 @@ import { conCursivas } from "@/lib/tipografia";
 export function Audiencia({ empresa }: { empresa: Empresa }) {
   const { promesa, quien, busca } = empresa.audiencia;
   if (!promesa && !quien && !busca && !empresa.modeloReferencia) return null;
-  const foto = empresa.heroImagen;
+  // La foto propia de la sección se sirve tal cual (sin recomprimir); si
+  // no hay, se usa la del hero optimizada por next/image.
+  const propia = empresa.audienciaImagen;
+  const foto = propia ? { ...propia, posicion: propia.posicion ?? "50% 50%" } : empresa.heroImagen;
   const fondo = empresa.argumentoCentral ? "var(--bg-page)" : "var(--bg-page-alt)";
 
   return (
@@ -53,6 +56,7 @@ export function Audiencia({ empresa }: { empresa: Empresa }) {
                 alt={foto.alt}
                 fill
                 quality={90}
+                unoptimized={Boolean(propia)}
                 sizes="(max-width: 860px) 100vw, 50vw"
                 style={{ objectFit: "cover", objectPosition: foto.posicion ?? "60% 50%" }}
               />
