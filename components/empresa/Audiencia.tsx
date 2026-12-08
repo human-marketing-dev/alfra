@@ -1,7 +1,8 @@
 /* Página de unidad — a quién sirve.
    Texto a la izquierda (promesa, quién es, qué busca) y, a la derecha,
-   la fotografía de la unidad con el modelo de referencia y las pruebas
-   publicables montados encima. Lo marcado «confirmar» no se pinta. */
+   la fotografía de la unidad con el modelo de referencia montado encima.
+   Las pruebas publicables van en la columna de texto, para no tapar la
+   foto. Lo marcado «confirmar» no se pinta. */
 import React from "react";
 import Image from "next/image";
 import { SectionHeading } from "@/components/site/SectionHeading";
@@ -40,6 +41,26 @@ export function Audiencia({ empresa }: { empresa: Empresa }) {
               </div>
             )}
           </div>
+          {empresa.pruebas.length > 0 && (
+            <ul
+              style={{
+                listStyle: "none",
+                margin: "var(--gap-block) 0 0",
+                padding: "var(--gap-stack) 0 0",
+                borderTop: "1px solid var(--border-hair)",
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+                gap: "var(--gap-item) var(--gap-stack)",
+              }}
+            >
+              {empresa.pruebas.map((p) => (
+                <li key={p} style={{ display: "flex", gap: "10px", alignItems: "flex-start" }}>
+                  <span aria-hidden style={{ width: 14, height: 1, marginTop: "0.8em", flex: "none", background: "var(--brand-700)" }} />
+                  <span className="t-small">{p}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         <div className={foto ? "hf-audiencia-media" : undefined} style={{ position: "relative" }}>
@@ -63,7 +84,7 @@ export function Audiencia({ empresa }: { empresa: Empresa }) {
             </div>
           )}
 
-          {(empresa.modeloReferencia || empresa.pruebas.length > 0) && (
+          {empresa.modeloReferencia && (
             <div
               className={foto ? "hf-flotante hf-audiencia-panel" : "hf-panel"}
               style={{
@@ -74,34 +95,10 @@ export function Audiencia({ empresa }: { empresa: Empresa }) {
                 padding: "var(--pad-card)",
               }}
             >
-              {empresa.modeloReferencia && (
-                <>
-                  <div className="t-label" style={{ marginBottom: "var(--space-2)" }}>
-                    Modelo
-                  </div>
-                  <p className="t-h3">{empresa.modeloReferencia}</p>
-                </>
-              )}
-              {empresa.pruebas.length > 0 && (
-                <ul
-                  style={{
-                    listStyle: "none",
-                    margin: "var(--gap-stack) 0 0",
-                    padding: "var(--gap-stack) 0 0",
-                    borderTop: "1px solid var(--border-hair)",
-                    display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-                    gap: "var(--gap-item) var(--gap-stack)",
-                  }}
-                >
-                  {empresa.pruebas.map((p) => (
-                    <li key={p} style={{ display: "flex", gap: "10px", alignItems: "flex-start" }}>
-                      <span aria-hidden style={{ width: 14, height: 1, marginTop: "0.8em", flex: "none", background: "var(--brand-700)" }} />
-                      <span className="t-small">{p}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <div className="t-label" style={{ marginBottom: "var(--space-2)" }}>
+                Modelo
+              </div>
+              <p className="t-h3">{empresa.modeloReferencia}</p>
             </div>
           )}
         </div>
