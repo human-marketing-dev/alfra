@@ -19,6 +19,7 @@ Dos familias, con dirección formal:
 | `.t-small` | Texto de tarjeta, notas | 15 px | Object Sans Regular |
 | `.t-eyebrow` | Antetítulo en versales, sin línea decorativa | 12 px, tracking 0.18em | Object Sans Regular |
 | `.t-label` | Etiqueta de dato, numeración («01»), ruta | 11 px, tracking 0.14em | Object Sans Regular |
+| `.t-heavy` | Modificador de peso: Object Sans Heavy. Sólo el frente de `UnidadCard` («Asesoría y comercialización») | — | Object Sans Heavy |
 | `.t-stat` | Cifras grandes (sólo el bloque de datos del grupo) | 36 → 56 px | Cormorant Garamond 500, cifras de caja alta |
 
 Regla: una sola escala. Mismo rol, misma clase en todas las páginas (por ejemplo, el hero del inicio y el de las unidades usan `t-h1` + `t-lead`). No hay `t-display` ni `t-h4`, y ningún componente cambia tamaños o tracking a mano.

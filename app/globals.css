@@ -293,6 +293,8 @@
 
 .t-muted  { color: var(--c-muted); }
 .t-accent { color: var(--c-accent); }
+/* Antetítulo o etiqueta en Object Sans Heavy (frente de las tarjetas de unidad). */
+.t-heavy  { font-weight: 800; }
 
 /* Medida de lectura: ninguna línea de texto corrido pasa de ~70 caracteres. */
 .measure    { max-width: 40rem; }

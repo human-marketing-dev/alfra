@@ -50,7 +50,7 @@ export function UnidadCard({ empresa, variante = "completa" }: { empresa: Empres
           flex: 1,
         }}
       >
-        <span className="t-label t-accent">{empresa.frente}</span>
+        <span className="t-label t-accent t-heavy">{empresa.frente}</span>
         <h3 className="t-h3">{empresa.nombre}</h3>
         {!compacta && (
           <p className="t-small" style={{ flex: 1 }}>
