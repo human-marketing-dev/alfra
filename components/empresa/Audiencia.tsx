@@ -1,13 +1,30 @@
 /* Página de unidad — a quién sirve.
-   Texto a la izquierda (promesa, quién es, qué busca) y, a la derecha,
-   la fotografía de la unidad con el modelo de referencia montado encima.
-   Las pruebas publicables van en la columna de texto, para no tapar la
-   foto. Lo marcado «confirmar» no se pinta. */
+   Encabezado arriba (la promesa) y, debajo, dos columnas parejas: la
+   fotografía de la unidad a la izquierda y, a la derecha, filas
+   separadas por una línea fina: quién es, qué busca, el modelo y las
+   pruebas publicables. Lo marcado «confirmar» (vacío) no se pinta. */
 import React from "react";
 import Image from "next/image";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import type { Empresa } from "@/lib/empresas";
 import { conCursivas } from "@/lib/tipografia";
+
+function Fila({ etiqueta, children }: { etiqueta: string; children: React.ReactNode }) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "var(--gap-item)",
+        paddingTop: "var(--gap-stack)",
+        borderTop: "1px solid var(--border-hair)",
+      }}
+    >
+      <div className="t-label">{etiqueta}</div>
+      {children}
+    </div>
+  );
+}
 
 export function Audiencia({ empresa, fondo }: { empresa: Empresa; fondo: string }) {
   const { promesa, quien, busca } = empresa.audiencia;
@@ -17,60 +34,54 @@ export function Audiencia({ empresa, fondo }: { empresa: Empresa; fondo: string 
   const propia = empresa.audienciaImagen;
   const foto = propia ? { ...propia, posicion: propia.posicion ?? "50% 50%" } : empresa.heroImagen;
 
+  const filas = (
+    <div data-reveal-group style={{ display: "flex", flexDirection: "column", gap: "var(--gap-stack)" }}>
+      {quien && (
+        <Fila etiqueta="Quién es">
+          <p className="t-body">{conCursivas(quien)}</p>
+        </Fila>
+      )}
+      {busca && (
+        <Fila etiqueta="Qué busca">
+          <p className="t-body">{conCursivas(busca)}</p>
+        </Fila>
+      )}
+      {empresa.modeloReferencia && (
+        <Fila etiqueta="Modelo">
+          <p className="t-body">{conCursivas(empresa.modeloReferencia)}</p>
+        </Fila>
+      )}
+      {empresa.pruebas.length > 0 && (
+        <Fila etiqueta="Respaldo">
+          <ul
+            style={{
+              listStyle: "none",
+              margin: 0,
+              padding: 0,
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+              gap: "var(--gap-item) var(--gap-stack)",
+            }}
+          >
+            {empresa.pruebas.map((p) => (
+              <li key={p} style={{ display: "flex", gap: "10px", alignItems: "flex-start" }}>
+                <span aria-hidden style={{ width: 14, height: 1, marginTop: "0.8em", flex: "none", background: "var(--brand-700)" }} />
+                <span className="t-small">{p}</span>
+              </li>
+            ))}
+          </ul>
+        </Fila>
+      )}
+    </div>
+  );
+
   return (
     <section className="hf-section" style={{ background: fondo }}>
-      <div className="hf-container hf-grid-2" style={{ alignItems: "center" }}>
-        <div>
-          <SectionHeading eyebrow="A quién sirve" title={promesa} maxWidth="620px" />
-          <div style={{ display: "flex", flexDirection: "column", gap: "var(--gap-stack)", marginTop: "var(--gap-block)" }}>
-            {quien && (
-              <div style={{ paddingLeft: "var(--space-5)", borderLeft: "2px solid var(--brand-700)" }}>
-                <div className="t-label" style={{ marginBottom: "var(--space-2)" }}>
-                  Quién es
-                </div>
-                <p className="t-body">{conCursivas(quien)}</p>
-              </div>
-            )}
-            {busca && (
-              <div style={{ paddingLeft: "var(--space-5)", borderLeft: "2px solid var(--brand-700)" }}>
-                <div className="t-label" style={{ marginBottom: "var(--space-2)" }}>
-                  Qué busca
-                </div>
-                <p className="t-body">{conCursivas(busca)}</p>
-              </div>
-            )}
-          </div>
-          {empresa.pruebas.length > 0 && (
-            <ul
-              style={{
-                listStyle: "none",
-                margin: "var(--gap-block) 0 0",
-                padding: "var(--gap-stack) 0 0",
-                borderTop: "1px solid var(--border-hair)",
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-                gap: "var(--gap-item) var(--gap-stack)",
-              }}
-            >
-              {empresa.pruebas.map((p) => (
-                <li key={p} style={{ display: "flex", gap: "10px", alignItems: "flex-start" }}>
-                  <span aria-hidden style={{ width: 14, height: 1, marginTop: "0.8em", flex: "none", background: "var(--brand-700)" }} />
-                  <span className="t-small">{p}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-
-        <div className={foto ? "hf-audiencia-media" : undefined} style={{ position: "relative" }}>
+      <div className="hf-container">
+        <SectionHeading eyebrow="A quién sirve" title={promesa} maxWidth="760px" />
+        <div className={foto ? "hf-grid-2" : undefined} style={{ marginTop: "var(--gap-block)", alignItems: "center" }}>
           {foto && (
-            <div
-              style={{
-                position: "relative",
-                aspectRatio: "4 / 3",
-                overflow: "hidden",
-              }}
-            >
+            <div data-reveal style={{ position: "relative", aspectRatio: "4 / 3", overflow: "hidden" }}>
               <Image
                 src={foto.src}
                 alt={foto.alt}
@@ -82,24 +93,7 @@ export function Audiencia({ empresa, fondo }: { empresa: Empresa; fondo: string 
               />
             </div>
           )}
-
-          {empresa.modeloReferencia && (
-            <div
-              className={foto ? "hf-flotante hf-audiencia-panel" : "hf-panel"}
-              style={{
-                position: foto ? "absolute" : "static",
-                left: "var(--space-6)",
-                right: "var(--space-6)",
-                bottom: 0,
-                padding: "var(--pad-card)",
-              }}
-            >
-              <div className="t-label" style={{ marginBottom: "var(--space-2)" }}>
-                Modelo
-              </div>
-              <p className="t-h3">{empresa.modeloReferencia}</p>
-            </div>
-          )}
+          {filas}
         </div>
       </div>
     </section>

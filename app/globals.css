@@ -496,24 +496,11 @@
 .js-reveal [data-reveal-group] > :nth-child(4) { transition-delay: 270ms; }
 .js-reveal [data-reveal-group].is-visible > * { opacity: 1; transform: none; }
 
-/* A quién sirve: el panel se monta sobre la foto; en celular baja y
-   sólo se encima un poco. */
-/* Banner vertical de producto (página de unidad, `Oferta`): angosto y
-   alineado a la derecha; en ≤860 ocupa todo el ancho bajo el texto. */
-.hf-oferta { width: 100%; max-width: 460px; justify-self: end; }
+/* Media a lo ancho del contenedor (video de naves): panorámica en
+   escritorio, 16:9 en celular. */
+.hf-media-ancha { position: relative; overflow: hidden; aspect-ratio: 21 / 9; background: var(--neutral-900); }
 @media (max-width: 860px) {
-  .hf-oferta { max-width: none; justify-self: stretch; }
-}
-
-.hf-audiencia-media { padding-bottom: var(--space-9); }
-@media (max-width: 860px) {
-  .hf-audiencia-media { padding-bottom: 0; }
-  .hf-audiencia-panel {
-    position: relative !important;
-    left: auto !important;
-    right: auto !important;
-    margin: calc(var(--space-8) * -1) var(--space-4) 0;
-  }
+  .hf-media-ancha { aspect-ratio: 16 / 9; }
 }
 
 /* Presencia: lista de ubicaciones + mapa interactivo. */

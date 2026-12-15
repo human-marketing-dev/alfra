@@ -300,10 +300,11 @@ export const EMPRESAS: Empresa[] = [
         },
       ],
       video: "/video/naves-industriales.mp4",
+      // Respaldo mientras llega el video: la foto retocada (sin rotulaciones).
       foto: {
-        src: "/fotos/hero-desarrollo-industrial.webp",
-        alt: "Obra industrial con grúa y piloteadora en Monterrey",
-        posicion: "50% 50%",
+        src: "/fotos/industrial-maquinaria.webp",
+        alt: "Maquinaria trabajando en el terreno de una nave industrial",
+        posicion: "50% 60%",
       },
     },
     // Retocada: se borraron las rotulaciones del aliado en grúa y pilotera.

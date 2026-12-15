@@ -18,7 +18,7 @@ export function Servicios({ empresa, fondo }: { empresa: Empresa; fondo: string 
     >
       <div className="hf-container">
         <SectionHeading
-          eyebrow={empresa.segundoServicio ? `Servicio 01 · ${empresa.segundoServicio.primero}` : "Qué resuelve"} title={`El frente de ${empresa.nombreCorto}, | en ${enLetras(n)} capacidades.`} />
+          eyebrow={empresa.segundoServicio ? empresa.segundoServicio.primero : "Qué resuelve"} title={`El frente de ${empresa.nombreCorto}, | en ${enLetras(n)} capacidades.`} />
 
         <div className={n === 3 ? "hf-grid-3" : "hf-grid-4"} data-reveal-group style={{ marginTop: "var(--gap-block)" }}>
           {empresa.servicios.map((s, i) => (

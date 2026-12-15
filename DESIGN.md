@@ -59,7 +59,7 @@ Regla: cada pieza existe una sola vez. Si dos cosas cumplen el mismo papel, usan
 
 - **Botón** (`Button`, clases `.hf-btn`): un solo tamaño (48 px de alto, texto `--fs-boton` 13 px en versales) en todo el sitio, header incluido. Dos variantes: `primary` (relleno azul, la acción principal) y `secondary` (contorno; negro sobre claro y blanco dentro de `.is-dark`). Sin íconos. `fullWidth` sólo en formularios.
 - **Enlace de acción** (`.hf-enlace`): etiqueta azul que se subraya en hover. «Conocer la unidad», «Ver las cuatro unidades».
-- **Superficies**: `.hf-panel` (blanco + borde fino, sin sombra) para tarjetas de servicio y el formulario; `.hf-card` es el mismo panel con enlace (en hover se marca el borde y la foto se acerca); `.hf-flotante` (panel + sombra) sólo para lo que se encima: el menú desplegable y el panel sobre la foto de «A quién sirve». Las fotos no llevan sombra.
+- **Superficies**: `.hf-panel` (blanco + borde fino, sin sombra) para tarjetas de servicio y el formulario; `.hf-card` es el mismo panel con enlace (en hover se marca el borde y la foto se acerca); `.hf-flotante` (panel + sombra) sólo para lo que se encima: el menú desplegable. Las fotos no llevan sombra.
 - **Campos** (`Input`, `Select`): 48 px de alto, borde `--border-line`, foco azul, etiqueta `.t-label`.
 - **Numeración** «01, 02…»: siempre `.t-label` en azul.
 - `SectionHeading`: antetítulo + titular + entrada. Es el único lugar donde se arma esa terna en secciones. `layout="split"` pone la entrada a la derecha del titular.
