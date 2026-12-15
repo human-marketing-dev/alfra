@@ -7,12 +7,12 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 import type { Empresa } from "@/lib/empresas";
 import { conCursivas } from "@/lib/tipografia";
 
-export function Argumento({ empresa }: { empresa: Empresa }) {
+export function Argumento({ empresa, fondo }: { empresa: Empresa; fondo: string }) {
   const argumento = empresa.argumentoCentral;
   if (!argumento) return null;
 
   return (
-    <section className="hf-section" style={{ background: "var(--bg-page)" }}>
+    <section className="hf-section" style={{ background: fondo }}>
       <div className="hf-container hf-grid-2" style={{ alignItems: "start" }}>
         <SectionHeading eyebrow="Por qué ahorras" title={argumento.titulo} maxWidth="560px" />
         <div style={{ display: "flex", flexDirection: "column", gap: "var(--gap-stack)" }}>

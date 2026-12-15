@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 import { enLetras, type Empresa } from "@/lib/empresas";
 import { conCursivas } from "@/lib/tipografia";
 
-export function Servicios({ empresa }: { empresa: Empresa }) {
+export function Servicios({ empresa, fondo }: { empresa: Empresa; fondo: string }) {
   const n = empresa.servicios.length;
   if (n === 0) return null;
 
@@ -14,10 +14,11 @@ export function Servicios({ empresa }: { empresa: Empresa }) {
     <section
       id="servicios"
       className="hf-section"
-      style={{ background: empresa.argumentoCentral ? "var(--bg-page-alt)" : "var(--bg-page)" }}
+      style={{ background: fondo }}
     >
       <div className="hf-container">
-        <SectionHeading eyebrow="Qué resuelve" title={`El frente de ${empresa.nombreCorto}, | en ${enLetras(n)} capacidades.`} />
+        <SectionHeading
+          eyebrow={empresa.segundoServicio ? `Servicio 01 · ${empresa.segundoServicio.primero}` : "Qué resuelve"} title={`El frente de ${empresa.nombreCorto}, | en ${enLetras(n)} capacidades.`} />
 
         <div className={n === 3 ? "hf-grid-3" : "hf-grid-4"} data-reveal-group style={{ marginTop: "var(--gap-block)" }}>
           {empresa.servicios.map((s, i) => (

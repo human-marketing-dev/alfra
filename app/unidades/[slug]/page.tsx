@@ -9,6 +9,7 @@ import { EMPRESAS, empresaPorSlug } from "@/lib/empresas";
 import { EmpresaHero } from "@/components/empresa/EmpresaHero";
 import { Servicios } from "@/components/empresa/Servicios";
 import { Argumento } from "@/components/empresa/Argumento";
+import { SegundoServicio } from "@/components/empresa/SegundoServicio";
 import { Audiencia } from "@/components/empresa/Audiencia";
 import { Presencia } from "@/components/empresa/Presencia";
 import { OtrasEmpresas } from "@/components/empresa/OtrasEmpresas";
@@ -45,15 +46,28 @@ export default async function Page({ params }: PageProps<"/unidades/[slug]">) {
   const empresa = empresaPorSlug(slug);
   if (!empresa) notFound();
 
+  // Las secciones alternan fondo claro y alterno en el orden en que se
+  // pintan; las que la unidad no tiene no cuentan.
+  const fondos = ["var(--bg-page)", "var(--bg-page-alt)"];
+  let n = 0;
+  const siguiente = () => fondos[n++ % 2];
+  const fArgumento = empresa.argumentoCentral ? siguiente() : fondos[0];
+  const fServicios = siguiente();
+  const fSegundo = empresa.segundoServicio ? siguiente() : fondos[0];
+  const fAudiencia = siguiente();
+  const fPresencia = siguiente();
+  const fOtras = siguiente();
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schemaUnidad(empresa)) }} />
       <EmpresaHero empresa={empresa} />
-      <Argumento empresa={empresa} />
-      <Servicios empresa={empresa} />
-      <Audiencia empresa={empresa} />
-      <Presencia empresa={empresa} fondo={empresa.argumentoCentral ? "var(--bg-page-alt)" : "var(--bg-page)"} />
-      <OtrasEmpresas excluir={empresa.slug} fondo={empresa.argumentoCentral ? "var(--bg-page)" : "var(--bg-page-alt)"} />
+      <Argumento empresa={empresa} fondo={fArgumento} />
+      <Servicios empresa={empresa} fondo={fServicios} />
+      <SegundoServicio empresa={empresa} fondo={fSegundo} />
+      <Audiencia empresa={empresa} fondo={fAudiencia} />
+      <Presencia empresa={empresa} fondo={fPresencia} />
+      <OtrasEmpresas excluir={empresa.slug} fondo={fOtras} />
       <Cierre origen={empresa.nombre} />
     </>
   );
