@@ -9,6 +9,7 @@ import { EMPRESAS, empresaPorSlug } from "@/lib/empresas";
 import { EmpresaHero } from "@/components/empresa/EmpresaHero";
 import { Servicios } from "@/components/empresa/Servicios";
 import { Argumento } from "@/components/empresa/Argumento";
+import { SegundoServicio } from "@/components/empresa/SegundoServicio";
 import { Audiencia } from "@/components/empresa/Audiencia";
 import { Cifras } from "@/components/empresa/Cifras";
 import { Oferta } from "@/components/empresa/Oferta";
@@ -55,12 +56,13 @@ export default async function Page({ params }: PageProps<"/unidades/[slug]">) {
     argumento: Boolean(empresa.argumentoCentral),
     oferta: Boolean(empresa.oferta),
     servicios: empresa.servicios.length > 0,
+    segundo: Boolean(empresa.segundoServicio),
     audiencia: true,
     presencia: (empresa.presencia?.ubicaciones.length ?? 0) > 0,
     otras: true,
   };
   const orden = (Object.keys(tiene) as (keyof typeof tiene)[]).filter((k) => tiene[k]);
-  const fondo = (k: keyof typeof tiene) => (orden.indexOf(k) % 2 === 0 ? "var(--bg-page)" : "var(--bg-page-alt)");
+  const fondo = (k: keyof typeof tiene) => (Math.max(orden.indexOf(k), 0) % 2 === 0 ? "var(--bg-page)" : "var(--bg-page-alt)");
 
   return (
     <>
@@ -70,6 +72,7 @@ export default async function Page({ params }: PageProps<"/unidades/[slug]">) {
       <Argumento empresa={empresa} fondo={fondo("argumento")} />
       <Oferta empresa={empresa} fondo={fondo("oferta")} />
       <Servicios empresa={empresa} fondo={fondo("servicios")} />
+      <SegundoServicio empresa={empresa} fondo={fondo("segundo")} />
       <Etapas empresa={empresa} />
       <Audiencia empresa={empresa} fondo={fondo("audiencia")} />
       <Presencia empresa={empresa} fondo={fondo("presencia")} />

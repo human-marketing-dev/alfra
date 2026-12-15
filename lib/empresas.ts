@@ -154,6 +154,23 @@ export interface Empresa {
   /** Video de fondo del hero (mp4 H.264 sin audio, en public/video/). La foto queda de respaldo. */
   heroVideo?: string;
   /**
+   * Segundo servicio de la unidad, cuando la unidad se divide en dos. Se
+   * pinta como sección propia después de `servicios`, que pasa a ser el
+   * «Servicio 01» con el nombre `primero`.
+   */
+  segundoServicio?: {
+    /** Nombre corto del servicio que ya existe (los `servicios`). */
+    primero: string;
+    /** Nombre corto de este servicio, para el antetítulo. */
+    nombre: string;
+    titulo: string;
+    entrada: string;
+    servicios: Servicio[];
+    /** mp4 H.264 sin audio en public/video/. Si no existe, queda la foto. */
+    video?: string;
+    foto: { src: string; alt: string; posicion?: string };
+  };
+  /**
    * La empresa tiene su propia ruta en `app/empresas/<slug>/`, con brief y
    * estructura propios, en lugar de la plantilla compartida de `[slug]`.
    */
@@ -259,6 +276,36 @@ export const EMPRESAS: Empresa[] = [
     icono: "hard-hat",
     presencia: PRESENCIA_GRUPO,
     heroVideo: "/video/hero-desarrollo-industrial.mp4",
+    segundoServicio: {
+      primero: "Desarrollo industrial llave en mano",
+      nombre: "Naves industriales",
+      titulo: "Construcción, remodelación | y mantenimiento de naves.",
+      entrada:
+        "Construimos naves nuevas, adecuamos las existentes y les damos mantenimiento, para que tu operación siga funcionando sin interrupciones.",
+      servicios: [
+        {
+          titulo: "Construcción de naves",
+          descripcion:
+            "Naves industriales y bodegas nuevas, de la cimentación y la estructura a la cubierta, los pisos y las instalaciones, listas para operar.",
+        },
+        {
+          titulo: "Remodelación y ampliación",
+          descripcion:
+            "Adecuamos naves existentes a una nueva operación: ampliaciones, mezzanines y oficinas, refuerzo estructural, pisos y actualización de instalaciones.",
+        },
+        {
+          titulo: "Mantenimiento",
+          descripcion:
+            "Mantenimiento preventivo y correctivo de cubiertas, estructura, pisos, pavimentos e instalaciones, programado para no detener tu operación.",
+        },
+      ],
+      video: "/video/naves-industriales.mp4",
+      foto: {
+        src: "/fotos/hero-desarrollo-industrial.webp",
+        alt: "Obra industrial con grúa y piloteadora en Monterrey",
+        posicion: "50% 50%",
+      },
+    },
     // Retocada: se borraron las rotulaciones del aliado en grúa y pilotera.
     tarjetaImagen: { src: "/fotos/industrial-maquinaria.webp" },
     audienciaImagen: {

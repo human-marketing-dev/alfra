@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import type { Empresa } from "@/lib/empresas";
 import { conCursivas } from "@/lib/tipografia";
 
-export function Argumento({ empresa, fondo = "var(--bg-page)" }: { empresa: Empresa; fondo?: string }) {
+export function Argumento({ empresa, fondo }: { empresa: Empresa; fondo: string }) {
   const argumento = empresa.argumentoCentral;
   if (!argumento) return null;
 
