@@ -21,7 +21,8 @@
      bajo ALFRA. Fuera de `servicios` mientras tanto.
    · Desarrollo Residencial: nombre propio del modelo (se describe sin
      nombre), plazo de financiamiento bajo ALFRA (no se publica «20
-     años»), cifra de casas construidas.
+     años»). Casas construidas (+500) y trayectoria (10 años): dadas por
+     el usuario el 2026-12-15. Metros construidos y empleos: sin confirmar.
    · Capital: esquemas, ticket, horizontes y el argumento de acceso a
      oportunidades antes del mercado abierto (fuera mientras tanto).
    · Asesores: si atiende el segmento corporativo e industrial; cifras de
@@ -98,7 +99,37 @@ export interface Empresa {
    * Argumento central de la unidad, cuando lo tiene (brief §5.3). Se
    * pinta como bloque propio entre el hero y los servicios.
    */
-  argumentoCentral?: { titulo: string; parrafos: string[] };
+  argumentoCentral?: {
+    /** Antetítulo; por defecto «Por qué ahorras». */
+    antetitulo?: string;
+    titulo: string;
+    parrafos: string[];
+    /** Botón opcional bajo el texto; lleva al formulario del cierre. */
+    accion?: string;
+  };
+  /** Cifras de la unidad, en una franja bajo el hero. Sólo confirmadas. */
+  cifras?: { valor: string; etiqueta: string; detalle?: string }[];
+  /**
+   * Producto destacado con precio: texto a la izquierda y banner vertical
+   * a la derecha. Sin `oferta`, la sección no se pinta.
+   */
+  oferta?: {
+    antetitulo: string;
+    titulo: string;
+    entrada: string;
+    accion: string;
+    banner: {
+      /** Qué incluye el precio, p. ej. «Terreno + Construcción». */
+      producto: string;
+      precio: string;
+      ubicacion: string;
+      medidas: string[];
+      incluye: string[];
+      imagen: { src: string; alt: string; posicion?: string };
+    };
+  };
+  /** Proceso por etapas, con un solo responsable. Sección negra propia. */
+  etapas?: { antetitulo: string; titulo: string; entrada?: string; pasos: Servicio[] };
   /**
    * Fotografía de fondo del hero (ruta en `public/`). Sin ella, el hero
    * usa el fondo azul marino con retícula.
@@ -245,19 +276,46 @@ export const EMPRESAS: Empresa[] = [
     nombre: "ALFRA Desarrollo Residencial",
     nombreCorto: "ALFRA Desarrollo Residencial",
     frente: "Desarrollo y construcción residencial",
-    titular: "Tu terreno y tu casa en una sola compra. | Así ahorras.",
+    titular: "Tu terreno y tu casa, | de principio a fin.",
     resumen:
-      "Vendemos terreno y construcción como una sola compra, con un solo proveedor y financiamiento bancario. Ahorras los márgenes que suma la compra tradicional.",
+      "Terreno y construcción en una sola compra, con financiamiento bancario. Diseño, ingenierías, permisos y obra con un solo proveedor, y entrega llave en mano.",
     tarjeta:
-      "Terreno y casa en una sola compra, con un solo proveedor y financiamiento bancario. Ahorras los márgenes que suma la compra tradicional.",
+      "Terreno y casa en una sola compra, con un solo proveedor de principio a fin y financiamiento bancario. Recibes tu casa equipada y lista para vivir.",
     // «confirmar» — nombre propio del modelo. Se describe sin nombre.
     modeloReferencia: "Terreno, construcción y financiamiento con un solo proveedor",
+    cifras: [
+      { valor: "10", etiqueta: "Años de trayectoria" },
+      { valor: "+500", etiqueta: "Casas construidas" },
+      { valor: "N.L.", etiqueta: "Zona de operación", detalle: "Nuevo León" },
+    ],
     argumentoCentral: {
-      titulo: "Quitamos intermediarios, | no calidad.",
+      antetitulo: "Por qué con nosotros",
+      titulo: "Construir con nosotros | da tranquilidad.",
       parrafos: [
-        "En la compra tradicional compras un terreno, contratas a un arquitecto y después a una constructora, y cada uno suma su margen. Además, el proyecto suele subestimar el costo real de los materiales y termina rediseñándose.",
-        "Con ALFRA Desarrollo Residencial todo el proceso queda con un solo proveedor, que construye para ti al mismo precio que le cobraría a una inmobiliaria. De ahí sale el ahorro.",
+        "Tenemos la capacidad, la experiencia y la responsabilidad de ejecutar tu casa de inicio a fin: diseño, ingenierías, permisos, obra y entrega.",
+        "En la compra tradicional compras un terreno, contratas a un arquitecto y después a una constructora, y cada uno suma su margen. Con ALFRA Desarrollo Residencial todo queda con un solo proveedor, que construye para ti al mismo precio que le cobraría a una inmobiliaria. Quitamos intermediarios, no calidad.",
+        "Integrar todas las etapas bajo una misma visión nos permite coordinar cada proceso con precisión y mantener el control de la obra.",
       ],
+      accion: "Cotizar tu casa",
+    },
+    oferta: {
+      antetitulo: "Casa con terreno",
+      titulo: "Tu casa terminada, | lista para vivir.",
+      entrada:
+        "Terreno y construcción en una sola compra, sobre Carretera Nacional. Eliges los acabados antes de construir y recibes tu casa equipada.",
+      accion: "Solicita información",
+      banner: {
+        producto: "Terreno + Construcción",
+        precio: "$4.9 MDP",
+        ubicacion: "Carretera Nacional",
+        medidas: ["160 m² de terreno", "210 m² de construcción"],
+        incluye: ["Entrega equipada", "Acabados personalizados", "Todo a través de un solo proveedor"],
+        imagen: {
+          src: "/fotos/hero-desarrollo-residencial.webp",
+          alt: "Casa residencial contemporánea de dos niveles con fachada blanca y piedra gris",
+          posicion: "70% 100%",
+        },
+      },
     },
     servicios: [
       {
@@ -275,18 +333,42 @@ export const EMPRESAS: Empresa[] = [
           "En una preventa tradicional, cambiar algo después del contrato se paga completo. Aquí lo decides antes de construir y pagas solo la diferencia.",
       },
       {
-        titulo: "Un solo proceso",
+        titulo: "Experiencia de constructor",
         descripcion:
-          "Tramitamos tu crédito con el banco que más te convenga, gestionamos la licencia y escrituramos a tu nombre. Pagas mensualidades mientras se construye tu casa.",
+          "Más de 500 casas construidas nos dan el costo real de cada casa, así que cotizamos sin sobrecostos imprevistos.",
       },
     ],
+    etapas: {
+      antetitulo: "Cómo trabajamos",
+      titulo: "Cuatro etapas | y un solo responsable.",
+      pasos: [
+        {
+          titulo: "Diseño arquitectónico",
+          descripcion: "Partes de una casa base probada y la adaptas a tu estilo, con el precio definido desde el inicio.",
+        },
+        {
+          titulo: "Ingenierías",
+          descripcion: "Estructura e instalaciones resueltas antes de construir, con el costo real de cada material.",
+        },
+        {
+          titulo: "Trámites y permisos",
+          descripcion:
+            "Gestionamos la licencia, tramitamos tu crédito con el banco que más te convenga y escrituramos a tu nombre.",
+        },
+        {
+          titulo: "Ejecución de obra y entrega llave en mano",
+          descripcion: "Construimos tu casa mientras pagas mensualidades y te la entregamos equipada, lista para vivir.",
+        },
+      ],
+    },
     audiencia: {
       quien:
         "Familias establecidas y parejas jóvenes que quieren una casa propia para vivir, con un presupuesto definido y, por lo general, con crédito bancario.",
       busca: "Certeza de precio, un proceso sencillo y una casa a su estilo sin salirse del presupuesto.",
       promesa: "Tu terreno y tu casa en una sola compra, | con un solo proveedor y financiamiento bancario.",
     },
-    // «confirmar» — casas construidas que ALFRA pueda comunicar como propias.
+    // Las cifras confirmadas van en `cifras`. «confirmar» — metros
+    // construidos y empleos generados.
     pruebas: [],
     icono: "home",
     presencia: PRESENCIA_GRUPO,

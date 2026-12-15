@@ -10,6 +10,9 @@ import { EmpresaHero } from "@/components/empresa/EmpresaHero";
 import { Servicios } from "@/components/empresa/Servicios";
 import { Argumento } from "@/components/empresa/Argumento";
 import { Audiencia } from "@/components/empresa/Audiencia";
+import { Cifras } from "@/components/empresa/Cifras";
+import { Oferta } from "@/components/empresa/Oferta";
+import { Etapas } from "@/components/empresa/Etapas";
 import { Presencia } from "@/components/empresa/Presencia";
 import { OtrasEmpresas } from "@/components/empresa/OtrasEmpresas";
 import { Cierre } from "@/components/landing/Cierre";
@@ -45,15 +48,32 @@ export default async function Page({ params }: PageProps<"/unidades/[slug]">) {
   const empresa = empresaPorSlug(slug);
   if (!empresa) notFound();
 
+  // Las secciones claras alternan fondo en el orden en que aparecen; las
+  // que no tienen datos no cuentan. Etapas va en negro y no entra.
+  const tiene = {
+    cifras: (empresa.cifras?.length ?? 0) > 0,
+    argumento: Boolean(empresa.argumentoCentral),
+    oferta: Boolean(empresa.oferta),
+    servicios: empresa.servicios.length > 0,
+    audiencia: true,
+    presencia: (empresa.presencia?.ubicaciones.length ?? 0) > 0,
+    otras: true,
+  };
+  const orden = (Object.keys(tiene) as (keyof typeof tiene)[]).filter((k) => tiene[k]);
+  const fondo = (k: keyof typeof tiene) => (orden.indexOf(k) % 2 === 0 ? "var(--bg-page)" : "var(--bg-page-alt)");
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schemaUnidad(empresa)) }} />
       <EmpresaHero empresa={empresa} />
-      <Argumento empresa={empresa} />
-      <Servicios empresa={empresa} />
-      <Audiencia empresa={empresa} />
-      <Presencia empresa={empresa} fondo={empresa.argumentoCentral ? "var(--bg-page-alt)" : "var(--bg-page)"} />
-      <OtrasEmpresas excluir={empresa.slug} fondo={empresa.argumentoCentral ? "var(--bg-page)" : "var(--bg-page-alt)"} />
+      <Cifras empresa={empresa} fondo={fondo("cifras")} />
+      <Argumento empresa={empresa} fondo={fondo("argumento")} />
+      <Oferta empresa={empresa} fondo={fondo("oferta")} />
+      <Servicios empresa={empresa} fondo={fondo("servicios")} />
+      <Etapas empresa={empresa} />
+      <Audiencia empresa={empresa} fondo={fondo("audiencia")} />
+      <Presencia empresa={empresa} fondo={fondo("presencia")} />
+      <OtrasEmpresas excluir={empresa.slug} fondo={fondo("otras")} />
       <Cierre origen={empresa.nombre} />
     </>
   );

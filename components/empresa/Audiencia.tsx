@@ -9,14 +9,14 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 import type { Empresa } from "@/lib/empresas";
 import { conCursivas } from "@/lib/tipografia";
 
-export function Audiencia({ empresa }: { empresa: Empresa }) {
+export function Audiencia({ empresa, fondo: fondoProp }: { empresa: Empresa; fondo?: string }) {
   const { promesa, quien, busca } = empresa.audiencia;
   if (!promesa && !quien && !busca && !empresa.modeloReferencia) return null;
   // La foto propia de la sección se sirve tal cual (sin recomprimir); si
   // no hay, se usa la del hero optimizada por next/image.
   const propia = empresa.audienciaImagen;
   const foto = propia ? { ...propia, posicion: propia.posicion ?? "50% 50%" } : empresa.heroImagen;
-  const fondo = empresa.argumentoCentral ? "var(--bg-page)" : "var(--bg-page-alt)";
+  const fondo = fondoProp ?? (empresa.argumentoCentral ? "var(--bg-page)" : "var(--bg-page-alt)");
 
   return (
     <section className="hf-section" style={{ background: fondo }}>

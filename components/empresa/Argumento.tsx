@@ -4,23 +4,29 @@
    servicios. Sin `argumentoCentral` en `lib/empresas.ts`, no se pinta. */
 import React from "react";
 import { SectionHeading } from "@/components/site/SectionHeading";
+import { Button } from "@/components/ui/Button";
 import type { Empresa } from "@/lib/empresas";
 import { conCursivas } from "@/lib/tipografia";
 
-export function Argumento({ empresa }: { empresa: Empresa }) {
+export function Argumento({ empresa, fondo = "var(--bg-page)" }: { empresa: Empresa; fondo?: string }) {
   const argumento = empresa.argumentoCentral;
   if (!argumento) return null;
 
   return (
-    <section className="hf-section" style={{ background: "var(--bg-page)" }}>
+    <section className="hf-section" style={{ background: fondo }}>
       <div className="hf-container hf-grid-2" style={{ alignItems: "start" }}>
-        <SectionHeading eyebrow="Por qué ahorras" title={argumento.titulo} maxWidth="560px" />
+        <SectionHeading eyebrow={argumento.antetitulo ?? "Por qué ahorras"} title={argumento.titulo} maxWidth="560px" />
         <div style={{ display: "flex", flexDirection: "column", gap: "var(--gap-stack)" }}>
           {argumento.parrafos.map((p) => (
             <p key={p} className="t-body">
               {conCursivas(p)}
             </p>
           ))}
+          {argumento.accion && (
+            <div style={{ marginTop: "calc(var(--gap-actions) - var(--gap-stack))" }}>
+              <Button href="#contacto">{argumento.accion}</Button>
+            </div>
+          )}
         </div>
       </div>
     </section>

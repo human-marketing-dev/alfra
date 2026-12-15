@@ -498,6 +498,13 @@
 
 /* A quién sirve: el panel se monta sobre la foto; en celular baja y
    sólo se encima un poco. */
+/* Banner vertical de producto (página de unidad, `Oferta`): angosto y
+   alineado a la derecha; en ≤860 ocupa todo el ancho bajo el texto. */
+.hf-oferta { width: 100%; max-width: 460px; justify-self: end; }
+@media (max-width: 860px) {
+  .hf-oferta { max-width: none; justify-self: stretch; }
+}
+
 .hf-audiencia-media { padding-bottom: var(--space-9); }
 @media (max-width: 860px) {
   .hf-audiencia-media { padding-bottom: 0; }
