@@ -6,45 +6,34 @@
 
    `origen` dice desde qué página llega la solicitud (por ejemplo, el
    nombre de la unidad) y viaja en el correo; no se le pregunta al
-   visitante. La entrega la resuelve `abrirCorreo` (lib/correo.ts).
-   Mientras `CONTACTO.correo` siga marcado «confirmar» en lib/grupo.ts,
-   el formulario no tiene destino y el envío queda deshabilitado. */
+   visitante. La entrega la resuelve `enviarSolicitud` (lib/correo.ts),
+   que pasa por /api/contacto y Brevo. */
 import React from "react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { CONTACTO } from "@/lib/grupo";
-import { abrirCorreo } from "@/lib/correo";
+import { enviarSolicitud } from "@/lib/correo";
 
-/** «confirmar dominio» — el dominio del sitio, para el asunto del correo. */
-const DOMINIO = "confirmar dominio";
+const CAMPOS = ["nombre", "correo", "telefono", "mensaje", "sitio"] as const;
 
-const CAMPOS = [
-  ["nombre", "Nombre"],
-  ["correo", "Correo"],
-  ["telefono", "Teléfono"],
-  ["mensaje", "Mensaje"],
-] as const;
+type Estado = "listo" | "enviando" | "enviado" | "error";
 
 export function Formulario({ origen = "Contacto" }: { origen?: string }) {
-  const [enviado, setEnviado] = React.useState(false);
-  const destino = CONTACTO.correo;
+  const [estado, setEstado] = React.useState<Estado>("listo");
+  const enviado = estado === "enviado";
 
-  function enviar(e: React.FormEvent<HTMLFormElement>) {
+  async function enviar(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!destino) return;
+    if (estado === "enviando") return;
 
-    const datos = new FormData(e.currentTarget);
-    const valor = (clave: string) => String(datos.get(clave) ?? "").trim();
+    const formulario = e.currentTarget;
+    const datos = new FormData(formulario);
+    const campos: Record<string, string> = { origen };
+    for (const clave of CAMPOS) campos[clave] = String(datos.get(clave) ?? "").trim();
 
-    abrirCorreo(
-      destino,
-      `Nueva solicitud desde ${DOMINIO} — ${valor("nombre") || "sin nombre"}`,
-      [
-        ...CAMPOS.map(([clave, etiqueta]) => [etiqueta, valor(clave)] as [string, string]),
-        ["Página", origen],
-      ],
-    );
-    setEnviado(true);
+    setEstado("enviando");
+    const ok = await enviarSolicitud(campos);
+    if (ok) formulario.reset();
+    setEstado(ok ? "enviado" : "error");
   }
 
   if (enviado) {
@@ -64,10 +53,9 @@ export function Formulario({ origen = "Contacto" }: { origen?: string }) {
           Gracias.
         </h2>
         <p className="t-body">
-          Abrimos tu programa de correo con la solicitud lista. Envíala y te conectamos con la unidad del grupo que
-          resuelve tu proyecto.
+          Recibimos tu solicitud. Te contactamos pronto con la unidad del grupo que resuelve tu proyecto.
         </p>
-        <Button variant="secondary" type="button" onClick={() => setEnviado(false)}>
+        <Button variant="secondary" type="button" onClick={() => setEstado("listo")}>
           Escribir otra solicitud
         </Button>
       </div>
@@ -96,17 +84,27 @@ export function Formulario({ origen = "Contacto" }: { origen?: string }) {
         required
       />
 
+      {/* Campo trampa contra bots: fuera de pantalla y fuera del tabulador. */}
+      <input
+        type="text"
+        name="sitio"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ position: "absolute", left: "-10000px", width: 1, height: 1, opacity: 0 }}
+      />
+
       <Button
         variant="primary"
         fullWidth
-        disabled={!destino}
+        disabled={estado === "enviando"}
       >
-        Enviar solicitud
+        {estado === "enviando" ? "Enviando…" : "Enviar solicitud"}
       </Button>
 
-      {!destino && (
-        <span className="t-small t-muted">
-          El buzón de contacto del grupo está por confirmar. En cuanto se defina, el envío queda activo.
+      {estado === "error" && (
+        <span className="t-small" role="alert">
+          No pudimos enviar tu solicitud. Inténtalo de nuevo en unos minutos.
         </span>
       )}
     </form>
