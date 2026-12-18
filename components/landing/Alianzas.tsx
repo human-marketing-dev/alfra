@@ -5,11 +5,13 @@
 import React from "react";
 import { SectionHeading } from "@/components/site/SectionHeading";
 
-const ALIADOS: { nombre: string; logo?: string }[] = [
-  { nombre: "Grupo FAC" },
-  { nombre: "DINSA" },
-  { nombre: "MUGO" },
-  { nombre: "Human Marketing" },
+/* `alto`: altura del logotipo en px, ajustada a ojo para que los cuatro
+   pesen lo mismo (el de Human Marketing es muy horizontal). */
+const ALIADOS: { nombre: string; logo?: string; alto: number }[] = [
+  { nombre: "Grupo FAC", logo: "/logos/aliados/grupo-fac.webp", alto: 88 },
+  { nombre: "DINSA", logo: "/logos/aliados/dinsa.webp", alto: 80 },
+  { nombre: "MUGO", logo: "/logos/aliados/mugo.svg", alto: 96 },
+  { nombre: "Human Marketing", logo: "/logos/aliados/human-marketing.webp", alto: 26 },
 ];
 
 export function Alianzas() {
@@ -22,7 +24,7 @@ export function Alianzas() {
             <div key={a.nombre} className="hf-aliado">
               {a.logo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={a.logo} alt={a.nombre} loading="lazy" />
+                <img src={a.logo} alt={a.nombre} loading="lazy" style={{ height: a.alto }} />
               ) : (
                 <span className="t-h3" style={{ color: "var(--text-muted)" }}>{a.nombre}</span>
               )}
