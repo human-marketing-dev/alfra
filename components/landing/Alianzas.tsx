@@ -8,7 +8,7 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 /* `alto`: altura del logotipo en px, ajustada a ojo para que los cuatro
    pesen lo mismo (el de Human Marketing es muy horizontal). */
 const ALIADOS: { nombre: string; logo?: string; alto: number }[] = [
-  { nombre: "Grupo FAC", logo: "/logos/aliados/grupo-fac.webp", alto: 88 },
+  { nombre: "Grupo FAC", logo: "/logos/aliados/grupo-fac.webp", alto: 56 },
   { nombre: "DINSA", logo: "/logos/aliados/dinsa.webp", alto: 80 },
   { nombre: "MUGO", logo: "/logos/aliados/mugo.svg", alto: 96 },
   { nombre: "Human Marketing", logo: "/logos/aliados/human-marketing.webp", alto: 26 },
