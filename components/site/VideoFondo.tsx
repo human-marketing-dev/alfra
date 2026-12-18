@@ -1,10 +1,11 @@
 "use client";
 
 /* Video de fondo para heros. Silenciado, en bucle y sin controles.
-   Si el archivo no existe o falla, el elemento se oculta y queda visible
-   la foto de respaldo que HeroFoto pinta debajo. Con «reducir
-   movimiento» activado no se reproduce: se queda en la foto. */
+   Debajo va siempre el primer cuadro del propio video (`posterDe`,
+   lib/video.ts), que también es su `poster`: mientras carga, si falla o
+   con «reducir movimiento» se ve ese cuadro, nunca otra foto. */
 import React, { useEffect, useRef } from "react";
+import { posterDe } from "@/lib/video";
 
 export function VideoFondo({ src }: { src: string }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -29,6 +30,7 @@ export function VideoFondo({ src }: { src: string }) {
     <video
       ref={ref}
       src={src}
+      poster={posterDe(src)}
       autoPlay
       muted
       loop

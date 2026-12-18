@@ -3,13 +3,14 @@
    desarrollo llave en mano + construcción, remodelación y mantenimiento
    de naves). En columna: encabezado (titular a la izquierda, entrada a
    la derecha), el video a lo ancho y las capacidades en tarjetas
-   numeradas, como en «Qué resuelve». La foto queda debajo del video de
-   respaldo mientras carga o si el archivo no existe. Sin overlays. Sin
+   numeradas, como en «Qué resuelve». Con video, debajo va su primer
+   cuadro (lib/video.ts) y no la foto; la foto sólo se usa sin video. Sin overlays. Sin
    `segundoServicio` en `lib/empresas.ts`, no se pinta. */
 import React from "react";
 import Image from "next/image";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { VideoFondo } from "@/components/site/VideoFondo";
+import { posterDe } from "@/lib/video";
 import type { Empresa } from "@/lib/empresas";
 import { conCursivas } from "@/lib/tipografia";
 
@@ -17,6 +18,7 @@ export function SegundoServicio({ empresa, fondo }: { empresa: Empresa; fondo: s
   const s = empresa.segundoServicio;
   if (!s) return null;
   const n = s.servicios.length;
+  const media = s.video ? { src: posterDe(s.video), alt: "", posicion: "50% 50%" } : s.foto;
 
   return (
     <section id="naves" className="hf-section" style={{ background: fondo }}>
@@ -25,12 +27,12 @@ export function SegundoServicio({ empresa, fondo }: { empresa: Empresa; fondo: s
 
         <div className="hf-media-ancha" data-reveal style={{ marginTop: "var(--gap-block)" }}>
           <Image
-            src={s.foto.src}
-            alt={s.foto.alt}
+            src={media.src}
+            alt={media.alt}
             fill
             quality={90}
             sizes="100vw"
-            style={{ objectFit: "cover", objectPosition: s.foto.posicion ?? "50% 50%" }}
+            style={{ objectFit: "cover", objectPosition: media.posicion ?? "50% 50%" }}
           />
           {s.video && <VideoFondo src={s.video} />}
         </div>

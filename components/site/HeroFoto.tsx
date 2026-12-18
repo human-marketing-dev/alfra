@@ -13,6 +13,7 @@ import React from "react";
 import Image from "next/image";
 import { DarkBackdrop } from "@/components/site/DarkBackdrop";
 import { VideoFondo } from "@/components/site/VideoFondo";
+import { posterDe } from "@/lib/video";
 
 export interface FotoFondo {
   src: string;
@@ -25,8 +26,9 @@ export interface FotoFondo {
 
 export interface HeroFotoProps {
   foto?: FotoFondo;
-  /** Ruta de un video (mp4). Va en el mismo lugar que la foto, que queda
-      como respaldo mientras carga o si el archivo no existe. */
+  /** Ruta de un video (mp4). Con video, la foto no se pinta: debajo va
+      el primer cuadro del propio video (lib/video.ts), para que no se vea
+      otra imagen antes de que arranque. */
   video?: string;
   disposicion?: "completa" | "dividida" | "fondo";
   tone?: "negro" | "grafito";
@@ -62,23 +64,28 @@ export function HeroFoto({
   style = {},
 }: HeroFotoProps) {
   const hayMedia = Boolean(foto || video);
+  // Con video, el fondo es su primer cuadro y no la foto: así no aparece
+  // una imagen distinta mientras el video carga.
+  const fondo: FotoFondo | undefined = video ? { src: posterDe(video), alt: "", posicion: "50% 50%" } : foto;
   const media = (
     <>
-      {foto && (
+      {fondo && (
         <Image
-          src={foto.src}
-          alt={foto.alt}
+          src={fondo.src}
+          alt={fondo.alt}
           fill
           priority={priority}
           quality={90}
-          unoptimized={foto.original}
+          unoptimized={fondo.original}
           // En el hero dividido la foto llena una columna alta y angosta:
           // con object-fit: cover se escala por la altura, así que se ve
           // más ancha que la columna. Se pide casi el ancho de la pantalla
           // para que en pantallas retina no se agrande una versión chica.
           sizes={disposicion === "dividida" ? "(max-width: 1080px) 100vw, 80vw" : "100vw"}
-          className={disposicion === "completa" ? "hf-hero-foto-lenta" : undefined}
-          style={{ objectFit: "cover", objectPosition: foto.posicion ?? "60% 50%" }}
+          // Sin acercamiento lento bajo el video: el cuadro tiene que
+          // coincidir con el video cuando éste aparece.
+          className={disposicion === "completa" && !video ? "hf-hero-foto-lenta" : undefined}
+          style={{ objectFit: "cover", objectPosition: fondo.posicion ?? "60% 50%" }}
         />
       )}
       {video && <VideoFondo src={video} />}
