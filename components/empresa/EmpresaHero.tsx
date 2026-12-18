@@ -37,7 +37,7 @@ export function EmpresaHero({ empresa }: { empresa: Empresa }) {
             </Button>
             {empresa.servicios.length > 0 && (
               <Button variant="secondary" href="#servicios">
-                Qué resuelve
+                {empresa.serviciosEncabezado?.antetitulo ?? "Qué resuelve"}
               </Button>
             )}
           </div>

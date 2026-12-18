@@ -815,6 +815,12 @@ a {
   gap: var(--gap-grid);
 }
 
+.hf-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--gap-grid);
+}
+
 .hf-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -868,6 +874,7 @@ a {
 @media (max-width: 1080px) {
   .hf-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hf-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hf-grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hf-cells-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hf-cells-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -897,6 +904,7 @@ a {
 @media (max-width: 720px) {
   .hf-grid-3  { grid-template-columns: minmax(0, 1fr); }
   .hf-grid-4  { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hf-grid-5  { grid-template-columns: minmax(0, 1fr); }
   .hf-cells-2 { grid-template-columns: minmax(0, 1fr); }
   .hf-cells-3 { grid-template-columns: minmax(0, 1fr); }
   .hf-cells-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }

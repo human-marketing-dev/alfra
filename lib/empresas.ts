@@ -85,6 +85,11 @@ export interface Empresa {
   /** Modelo de referencia reconocible en el mercado (Brief Maestro §5). */
   modeloReferencia: string;
   servicios: Servicio[];
+  /**
+   * Encabezado propio de la sección de servicios. Sin él, «Qué resuelve»
+   * y «El frente de …, en N capacidades».
+   */
+  serviciosEncabezado?: { antetitulo: string; titulo: string; entrada?: string };
   /** Audiencia del brief §7 a la que sirve esta empresa. */
   audiencia: { quien: string; busca: string; promesa: string };
   /** Pruebas publicables. Vacío mientras no haya cifras confirmadas. */
@@ -128,8 +133,22 @@ export interface Empresa {
       imagen: { src: string; alt: string; posicion?: string };
     };
   };
-  /** Proceso por etapas, con un solo responsable. Sección negra propia. */
-  etapas?: { antetitulo: string; titulo: string; entrada?: string; pasos: Servicio[] };
+  /**
+   * Sección negra propia: un proceso por etapas o, en Residencial, la
+   * solución integral (los mismos servicios, desde la compra del terreno).
+   * `inicio` es un paso previo que no es servicio y se marca aparte.
+   */
+  etapas?: {
+    antetitulo: string;
+    titulo: string;
+    entrada?: string;
+    /** Etiqueta de cada paso; por defecto «Etapa». Se numera 01, 02… */
+    etiquetaPaso?: string;
+    inicio?: Servicio & { etiqueta: string };
+    pasos: Servicio[];
+    /** Botón opcional bajo los pasos; lleva al formulario del cierre. */
+    accion?: string;
+  };
   /**
    * Fotografía de fondo del hero (ruta en `public/`). Sin ella, el hero
    * usa el fondo azul marino con retícula.
@@ -513,3 +532,63 @@ export function empresaPorSlug(slug: string): Empresa | undefined {
 export function otrasEmpresas(slug: string): Empresa[] {
   return EMPRESAS.filter((e) => e.slug !== slug);
 }
+
+/**
+ * Vista previa de la reestructura de Residencial (2026-12-18), servida en
+ * /vista-previa/residencial con noindex y sin enlaces desde el sitio. Si
+ * el usuario la aprueba, estos campos reemplazan a los de la unidad y la
+ * ruta de vista previa se borra.
+ */
+export const RESIDENCIAL_PROPUESTA: Empresa = {
+  ...empresaPorSlug("alfra-desarrollo-residencial")!,
+  oferta: undefined,
+  // 2026-12-18: reestructura pedida por el usuario. Las etapas pasan a
+  // ser servicios contratables por separado, y la solución integral
+  // (los mismos servicios desde la compra del terreno) va sin nombre
+  // propio. Fuera: «Casa con terreno» (banner), «Qué resuelve» y
+  // «A quién sirve».
+  serviciosEncabezado: {
+    antetitulo: "Servicios",
+    titulo: "Cuatro servicios. | Contrata uno o todos.",
+    entrada: "Cada servicio se contrata por separado, para tu terreno o tu proyecto.",
+  },
+  servicios: [
+    {
+      titulo: "Diseño arquitectónico",
+      descripcion: "El proyecto de tu casa, a partir de una casa base probada o desde cero, con el costo definido desde el inicio.",
+    },
+    {
+      titulo: "Ingenierías",
+      descripcion: "Estructura e instalaciones resueltas antes de construir, con el costo real de cada material.",
+    },
+    {
+      titulo: "Trámites, permisos y crédito",
+      descripcion: "Gestionamos la licencia de construcción y te ayudamos a tramitar tu crédito con el banco que más te convenga.",
+    },
+    {
+      titulo: "Construcción y entrega llave en mano",
+      descripcion: "Ejecutamos la obra con un solo responsable y te entregamos la casa equipada, lista para vivir.",
+    },
+  ],
+  etapas: {
+    antetitulo: "Solución integral",
+    titulo: "Los mismos servicios, | desde la compra del terreno.",
+    entrada:
+      "Si todavía no tienes terreno, empezamos un paso antes. Compras terreno y construcción en una sola operación, con crédito bancario, y los cuatro servicios quedan con un solo responsable hasta escriturar a tu nombre. Eliges los acabados antes de construir y pagas solo la diferencia de lo que cambies.",
+    etiquetaPaso: "Servicio",
+    inicio: {
+      etiqueta: "Punto de partida",
+      titulo: "Compra del terreno",
+      descripcion: "Eliges tu terreno con nosotros y lo compras junto con la construcción.",
+    },
+    pasos: [
+      { titulo: "Diseño arquitectónico", descripcion: "Casa base probada, adaptada a tu estilo." },
+      { titulo: "Ingenierías", descripcion: "Estructura e instalaciones antes de construir." },
+      { titulo: "Trámites, permisos y crédito", descripcion: "Licencia, crédito bancario y escrituración." },
+      { titulo: "Construcción y entrega", descripcion: "Obra y entrega equipada, lista para vivir." },
+    ],
+    accion: "Solicita información",
+  },
+  // «A quién sirve» fuera de Residencial (2026-12-18): vacío no se pinta.
+  audiencia: { quien: "", busca: "", promesa: "" },
+};

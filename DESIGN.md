@@ -36,7 +36,7 @@ Base de 8 px (`--space-1` … `--space-12`), pero **los componentes no usan `--s
 | `--gap-block` | encabezado de sección → contenido | 64 | 48 | 40 |
 | `--gap-columns` | entre columnas de un layout a dos (`.hf-grid-2`) | 64 | 48 | 40 |
 | `--gap-actions` | texto → botones | 40 | 40 | 40 |
-| `--gap-grid` | entre tarjetas (`.hf-grid-3/4`, presencia) | 24 | 24 | 24 |
+| `--gap-grid` | entre tarjetas (`.hf-grid-3/4/5`, presencia) | 24 | 24 | 24 |
 | `--gap-stack` | entre bloques hermanos de texto | 24 | 24 | 24 |
 | `--gap-title` | titular → entrada | 24 | 24 | 24 |
 | `--gap-eyebrow` | antetítulo → titular | 16 | 16 | 16 |

@@ -28,7 +28,7 @@ function Fila({ etiqueta, children }: { etiqueta: string; children: React.ReactN
 
 export function Audiencia({ empresa, fondo }: { empresa: Empresa; fondo: string }) {
   const { promesa, quien, busca } = empresa.audiencia;
-  if (!promesa && !quien && !busca && !empresa.modeloReferencia) return null;
+  if (!promesa && !quien && !busca) return null;
   // La foto propia de la sección se sirve tal cual (sin recomprimir); si
   // no hay, se usa la del hero optimizada por next/image.
   const propia = empresa.audienciaImagen;
