@@ -44,7 +44,7 @@ export function Etapas({ empresa }: { empresa: Empresa }) {
         >
           {etapas.inicio && <Paso etiqueta={etapas.inicio.etiqueta} paso={etapas.inicio} acento={false} />}
           {etapas.pasos.map((p, i) => (
-            <Paso key={p.titulo} etiqueta={`${etiqueta} ${String(i + 1).padStart(2, "0")}`} paso={p} acento />
+            <Paso key={p.titulo} etiqueta={`${etiqueta} ${String(i + 1).padStart(2, "0")}`.trim()} paso={p} acento />
           ))}
         </ol>
         {etapas.accion && (

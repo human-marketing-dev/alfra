@@ -112,6 +112,16 @@ export interface Empresa {
     /** Botón opcional bajo el texto; lleva al formulario del cierre. */
     accion?: string;
   };
+  /**
+   * Segunda forma de trabajar, con menos peso que `etapas`: bloque de
+   * texto (mismo diseño que `argumentoCentral`) justo después de él.
+   */
+  formaSecundaria?: {
+    antetitulo?: string;
+    titulo: string;
+    parrafos: string[];
+    accion?: string;
+  };
   /** Cifras de la unidad, en una franja bajo el hero. Sólo confirmadas. */
   cifras?: { valor: string; etiqueta: string; detalle?: string }[];
   /**
@@ -542,52 +552,36 @@ export function otrasEmpresas(slug: string): Empresa[] {
 export const RESIDENCIAL_PROPUESTA: Empresa = {
   ...empresaPorSlug("alfra-desarrollo-residencial")!,
   oferta: undefined,
-  // 2026-12-18: reestructura pedida por el usuario. Las etapas pasan a
-  // ser servicios contratables por separado, y la solución integral
-  // (los mismos servicios desde la compra del terreno) va sin nombre
-  // propio. Fuera: «Casa con terreno» (banner), «Qué resuelve» y
-  // «A quién sirve».
-  serviciosEncabezado: {
-    antetitulo: "Servicios",
-    titulo: "Cuatro servicios. | Contrata uno o todos.",
-    entrada: "Cada servicio se contrata por separado, para tu terreno o tu proyecto.",
-  },
-  servicios: [
-    {
-      titulo: "Diseño arquitectónico",
-      descripcion: "El proyecto de tu casa, a partir de una casa base probada o desde cero, con el costo definido desde el inicio.",
-    },
-    {
-      titulo: "Ingenierías",
-      descripcion: "Estructura e instalaciones resueltas antes de construir, con el costo real de cada material.",
-    },
-    {
-      titulo: "Trámites, permisos y crédito",
-      descripcion: "Gestionamos la licencia de construcción y te ayudamos a tramitar tu crédito con el banco que más te convenga.",
-    },
-    {
-      titulo: "Construcción y entrega llave en mano",
-      descripcion: "Ejecutamos la obra con un solo responsable y te entregamos la casa equipada, lista para vivir.",
-    },
-  ],
+  // 2026-12-21: corrección del cliente. No hay servicios sueltos: hay dos
+  // formas de trabajar, cada una completa. La principal (más peso) es
+  // conseguir el terreno y hacer la casa; la segunda, la casa en el
+  // terreno del cliente. Diseño, ingenierías, trámites y obra son el
+  // alcance de ambas. Fuera: «Casa con terreno» (banner), «Qué resuelve»
+  // y «A quién sirve».
+  servicios: [],
   etapas: {
-    antetitulo: "Solución integral",
-    titulo: "Los mismos servicios, | desde la compra del terreno.",
+    antetitulo: "Llave en mano, desde el terreno",
+    titulo: "Te conseguimos el terreno | y te hacemos tu casa.",
     entrada:
-      "Si todavía no tienes terreno, empezamos un paso antes. Compras terreno y construcción en una sola operación, con crédito bancario, y los cuatro servicios quedan con un solo responsable hasta escriturar a tu nombre. Eliges los acabados antes de construir y pagas solo la diferencia de lo que cambies.",
-    etiquetaPaso: "Servicio",
-    inicio: {
-      etiqueta: "Punto de partida",
-      titulo: "Compra del terreno",
-      descripcion: "Eliges tu terreno con nosotros y lo compras junto con la construcción.",
-    },
+      "Nuestra forma principal de trabajar. Compras terreno y construcción en una sola operación, con crédito bancario, y un solo responsable se encarga de todo hasta escriturar a tu nombre. Eliges los acabados antes de construir y pagas solo la diferencia de lo que cambies.",
+    etiquetaPaso: "",
     pasos: [
-      { titulo: "Diseño arquitectónico", descripcion: "Casa base probada, adaptada a tu estilo." },
-      { titulo: "Ingenierías", descripcion: "Estructura e instalaciones antes de construir." },
-      { titulo: "Trámites, permisos y crédito", descripcion: "Licencia, crédito bancario y escrituración." },
+      { titulo: "Terreno", descripcion: "Te conseguimos el terreno y lo compras junto con la construcción." },
+      { titulo: "Diseño arquitectónico", descripcion: "Casa base probada, adaptada a tu estilo, con precio definido." },
+      { titulo: "Ingenierías", descripcion: "Estructura e instalaciones resueltas antes de construir." },
+      { titulo: "Trámites, permisos y crédito", descripcion: "Licencia, crédito bancario y escrituración a tu nombre." },
       { titulo: "Construcción y entrega", descripcion: "Obra y entrega equipada, lista para vivir." },
     ],
     accion: "Solicita información",
+  },
+  formaSecundaria: {
+    antetitulo: "Si ya tienes terreno",
+    titulo: "Te hacemos tu casa | en tu terreno.",
+    parrafos: [
+      "El mismo alcance, sin la compra del terreno: diseño arquitectónico, ingenierías, trámites, permisos y crédito, y construcción con entrega llave en mano.",
+      "Es un solo servicio completo, con un solo responsable de principio a fin. Te entregamos tu casa equipada, lista para vivir.",
+    ],
+    accion: "Cotizar tu casa",
   },
   // «A quién sirve» fuera de Residencial (2026-12-18): vacío no se pinta.
   audiencia: { quien: "", busca: "", promesa: "" },

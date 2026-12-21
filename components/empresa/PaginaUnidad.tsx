@@ -24,6 +24,7 @@ export function PaginaUnidad({ empresa }: { empresa: Empresa }) {
     oferta: Boolean(empresa.oferta),
     servicios: empresa.servicios.length > 0,
     segundo: Boolean(empresa.segundoServicio),
+    forma: Boolean(empresa.formaSecundaria),
     audiencia: Boolean(empresa.audiencia.promesa || empresa.audiencia.quien || empresa.audiencia.busca),
     presencia: (empresa.presencia?.ubicaciones.length ?? 0) > 0,
     otras: true,
@@ -41,6 +42,7 @@ export function PaginaUnidad({ empresa }: { empresa: Empresa }) {
       <Servicios empresa={empresa} fondo={fondo("servicios")} />
       <SegundoServicio empresa={empresa} fondo={fondo("segundo")} />
       <Etapas empresa={empresa} />
+      {empresa.formaSecundaria && <Argumento empresa={empresa} datos={empresa.formaSecundaria} fondo={fondo("forma")} />}
       <Audiencia empresa={empresa} fondo={fondo("audiencia")} />
       <Presencia empresa={empresa} fondo={fondo("presencia")} />
       <OtrasEmpresas excluir={empresa.slug} fondo={fondo("otras")} />
