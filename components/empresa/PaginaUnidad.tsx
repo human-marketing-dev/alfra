@@ -10,6 +10,7 @@ import { Audiencia } from "@/components/empresa/Audiencia";
 import { Cifras } from "@/components/empresa/Cifras";
 import { Oferta } from "@/components/empresa/Oferta";
 import { Etapas } from "@/components/empresa/Etapas";
+import { Producto } from "@/components/empresa/Producto";
 import { Presencia } from "@/components/empresa/Presencia";
 import { OtrasEmpresas } from "@/components/empresa/OtrasEmpresas";
 import { Cierre } from "@/components/landing/Cierre";
@@ -17,14 +18,13 @@ import { jsonLd, schemaUnidad } from "@/lib/schema";
 
 export function PaginaUnidad({ empresa }: { empresa: Empresa }) {
   // Las secciones claras alternan fondo en el orden en que aparecen; las
-  // que no tienen datos no cuentan. Etapas va en negro y no entra.
+  // que no tienen datos no cuentan. Etapas y Producto van en negro y no entran.
   const tiene = {
     cifras: (empresa.cifras?.length ?? 0) > 0,
     argumento: Boolean(empresa.argumentoCentral),
     oferta: Boolean(empresa.oferta),
     servicios: empresa.servicios.length > 0,
     segundo: Boolean(empresa.segundoServicio),
-    forma: Boolean(empresa.formaSecundaria),
     audiencia: Boolean(empresa.audiencia.promesa || empresa.audiencia.quien || empresa.audiencia.busca),
     presencia: (empresa.presencia?.ubicaciones.length ?? 0) > 0,
     otras: true,
@@ -42,7 +42,7 @@ export function PaginaUnidad({ empresa }: { empresa: Empresa }) {
       <Servicios empresa={empresa} fondo={fondo("servicios")} />
       <SegundoServicio empresa={empresa} fondo={fondo("segundo")} />
       <Etapas empresa={empresa} />
-      {empresa.formaSecundaria && <Argumento empresa={empresa} datos={empresa.formaSecundaria} fondo={fondo("forma")} />}
+      <Producto empresa={empresa} />
       <Audiencia empresa={empresa} fondo={fondo("audiencia")} />
       <Presencia empresa={empresa} fondo={fondo("presencia")} />
       <OtrasEmpresas excluir={empresa.slug} fondo={fondo("otras")} />

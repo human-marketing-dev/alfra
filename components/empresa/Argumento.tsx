@@ -8,17 +8,8 @@ import { Button } from "@/components/ui/Button";
 import type { Empresa } from "@/lib/empresas";
 import { conCursivas } from "@/lib/tipografia";
 
-export function Argumento({
-  empresa,
-  fondo,
-  datos = empresa.argumentoCentral,
-}: {
-  empresa: Empresa;
-  fondo: string;
-  /** Otro bloque con el mismo diseño, p. ej. `formaSecundaria`. */
-  datos?: Empresa["argumentoCentral"];
-}) {
-  const argumento = datos;
+export function Argumento({ empresa, fondo }: { empresa: Empresa; fondo: string }) {
+  const argumento = empresa.argumentoCentral;
   if (!argumento) return null;
 
   return (

@@ -113,14 +113,16 @@ export interface Empresa {
     accion?: string;
   };
   /**
-   * Segunda forma de trabajar, con menos peso que `etapas`: bloque de
-   * texto (mismo diseño que `argumentoCentral`) justo después de él.
+   * Producto con nombre propio que incluye todo (ALFRA Integral). Sección
+   * negra con foto, con más peso que los servicios.
    */
-  formaSecundaria?: {
-    antetitulo?: string;
+  producto?: {
+    antetitulo: string;
     titulo: string;
-    parrafos: string[];
-    accion?: string;
+    entrada: string;
+    incluye: Servicio[];
+    accion: string;
+    imagen: { src: string; alt: string; posicion?: string };
   };
   /** Cifras de la unidad, en una franja bajo el hero. Sólo confirmadas. */
   cifras?: { valor: string; etiqueta: string; detalle?: string }[];
@@ -552,36 +554,58 @@ export function otrasEmpresas(slug: string): Empresa[] {
 export const RESIDENCIAL_PROPUESTA: Empresa = {
   ...empresaPorSlug("alfra-desarrollo-residencial")!,
   oferta: undefined,
-  // 2026-12-21: corrección del cliente. No hay servicios sueltos: hay dos
-  // formas de trabajar, cada una completa. La principal (más peso) es
-  // conseguir el terreno y hacer la casa; la segunda, la casa en el
-  // terreno del cliente. Diseño, ingenierías, trámites y obra son el
-  // alcance de ambas. Fuera: «Casa con terreno» (banner), «Qué resuelve»
-  // y «A quién sirve».
-  servicios: [],
-  etapas: {
-    antetitulo: "Llave en mano, desde el terreno",
-    titulo: "Te conseguimos el terreno | y te hacemos tu casa.",
-    entrada:
-      "Nuestra forma principal de trabajar. Compras terreno y construcción en una sola operación, con crédito bancario, y un solo responsable se encarga de todo hasta escriturar a tu nombre. Eliges los acabados antes de construir y pagas solo la diferencia de lo que cambies.",
-    etiquetaPaso: "",
-    pasos: [
-      { titulo: "Terreno", descripcion: "Te conseguimos el terreno y lo compras junto con la construcción." },
-      { titulo: "Diseño arquitectónico", descripcion: "Casa base probada, adaptada a tu estilo, con precio definido." },
-      { titulo: "Ingenierías", descripcion: "Estructura e instalaciones resueltas antes de construir." },
-      { titulo: "Trámites, permisos y crédito", descripcion: "Licencia, crédito bancario y escrituración a tu nombre." },
-      { titulo: "Construcción y entrega", descripcion: "Obra y entrega equipada, lista para vivir." },
-    ],
-    accion: "Solicita información",
+  // 2026-12-21 (tarde), dirección del usuario: ALFRA tiene un alcance de
+  // cuatro servicios («servicios», nunca «etapas», sin lenguaje de
+  // «contrata») y aparte un producto con nombre propio, ALFRA Integral,
+  // que incluye todo y además el terreno. Fuera: «Casa con terreno»
+  // (banner), «Qué resuelve» y «A quién sirve».
+  serviciosEncabezado: {
+    antetitulo: "Lo que hacemos",
+    titulo: "Cuatro servicios, | un solo responsable.",
   },
-  formaSecundaria: {
-    antetitulo: "Si ya tienes terreno",
-    titulo: "Te hacemos tu casa | en tu terreno.",
-    parrafos: [
-      "El mismo alcance, sin la compra del terreno: diseño arquitectónico, ingenierías, trámites, permisos y crédito, y construcción con entrega llave en mano.",
-      "Es un solo servicio completo, con un solo responsable de principio a fin. Te entregamos tu casa equipada, lista para vivir.",
+  servicios: [
+    {
+      titulo: "Diseño arquitectónico",
+      descripcion: "Partes de una casa base probada y la adaptas a tu estilo, con el precio definido desde el inicio.",
+    },
+    {
+      titulo: "Ingenierías",
+      descripcion: "Estructura e instalaciones resueltas antes de construir, con el costo real de cada material.",
+    },
+    {
+      titulo: "Trámites y permisos",
+      descripcion:
+        "Gestionamos la licencia, tramitamos tu crédito con el banco que más te convenga y escrituramos a tu nombre.",
+    },
+    {
+      titulo: "Ejecución de obra y entrega llave en mano",
+      descripcion: "Construimos tu casa mientras pagas mensualidades y te la entregamos equipada, lista para vivir.",
+    },
+  ],
+  etapas: undefined,
+  producto: {
+    antetitulo: "Nuestro producto",
+    titulo: "ALFRA Integral. | Del terreno a tu casa.",
+    entrada:
+      "Te conseguimos el terreno y te hacemos tu casa, con todo incluido. Compras terreno y casa en una sola operación, la pagas en mensualidades mientras la construimos y tratas con un solo responsable de principio a fin.",
+    incluye: [
+      { titulo: "Terreno", descripcion: "Te ayudamos a conseguirlo y lo compras junto con la construcción." },
+      {
+        titulo: "Los cuatro servicios",
+        descripcion: "Diseño arquitectónico, ingenierías, trámites y permisos, y ejecución de obra con entrega llave en mano.",
+      },
+      {
+        titulo: "Crédito y mensualidades",
+        descripcion: "Tramitamos tu crédito con el banco que más te convenga y pagas mensualidades mientras construimos.",
+      },
+      { titulo: "Un solo responsable", descripcion: "Una sola compra y un solo interlocutor, hasta escriturar a tu nombre." },
     ],
-    accion: "Cotizar tu casa",
+    accion: "Cotizar ALFRA Integral",
+    imagen: {
+      src: "/fotos/hero-desarrollo-residencial.webp",
+      alt: "Casa residencial contemporánea de dos niveles con fachada blanca y piedra gris",
+      posicion: "70% 100%",
+    },
   },
   // «A quién sirve» fuera de Residencial (2026-12-18): vacío no se pinta.
   audiencia: { quien: "", busca: "", promesa: "" },
