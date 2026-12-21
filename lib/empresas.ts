@@ -582,6 +582,12 @@ export const RESIDENCIAL_PROPUESTA: Empresa = {
       descripcion: "Construimos tu casa mientras pagas mensualidades y te la entregamos equipada, lista para vivir.",
     },
   ],
+  // 2026-12-21: la tercera cifra queda solo como «N.L.», sin «Nuevo León».
+  cifras: [
+    { valor: "10", etiqueta: "Años de trayectoria" },
+    { valor: "+500", etiqueta: "Casas construidas" },
+    { valor: "N.L.", etiqueta: "Zona de operación" },
+  ],
   etapas: undefined,
   producto: {
     antetitulo: "Nuestro producto",
