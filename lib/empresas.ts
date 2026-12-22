@@ -561,7 +561,7 @@ export const RESIDENCIAL_PROPUESTA: Empresa = {
   // (banner), «Qué resuelve» y «A quién sirve».
   serviciosEncabezado: {
     antetitulo: "Lo que hacemos",
-    titulo: "Cuatro servicios, | un solo responsable.",
+    titulo: "Desarrollo residencial | con control en cada fase.",
   },
   servicios: [
     {
@@ -590,21 +590,28 @@ export const RESIDENCIAL_PROPUESTA: Empresa = {
   ],
   etapas: undefined,
   producto: {
-    antetitulo: "Nuestro producto",
+    antetitulo: "Solución integral",
     titulo: "ALFRA Integral. | Del terreno a tu casa.",
     entrada:
-      "Te conseguimos el terreno y te hacemos tu casa, con todo incluido. Compras terreno y casa en una sola operación, la pagas en mensualidades mientras la construimos y tratas con un solo responsable de principio a fin.",
+      "Reúne la adquisición del terreno, el desarrollo completo de la vivienda y el financiamiento en una sola operación, coordinada por un mismo equipo desde la compra hasta la entrega.",
     incluye: [
-      { titulo: "Terreno", descripcion: "Te ayudamos a conseguirlo y lo compras junto con la construcción." },
       {
-        titulo: "Los cuatro servicios",
+        titulo: "Adquisición del terreno",
+        descripcion: "Identificamos el terreno adecuado y gestionamos su compra como parte de la misma operación.",
+      },
+      {
+        titulo: "Desarrollo integral de la vivienda",
         descripcion: "Diseño arquitectónico, ingenierías, trámites y permisos, y ejecución de obra con entrega llave en mano.",
       },
       {
-        titulo: "Crédito y mensualidades",
-        descripcion: "Tramitamos tu crédito con el banco que más te convenga y pagas mensualidades mientras construimos.",
+        titulo: "Financiamiento bancario",
+        descripcion:
+          "Gestión del crédito hipotecario con la institución más conveniente y pago en mensualidades durante la construcción.",
       },
-      { titulo: "Un solo responsable", descripcion: "Una sola compra y un solo interlocutor, hasta escriturar a tu nombre." },
+      {
+        titulo: "Gestión centralizada",
+        descripcion: "Un solo contrato y un mismo equipo como interlocutor, hasta la escrituración a tu nombre.",
+      },
     ],
     accion: "Cotizar ALFRA Integral",
     imagen: {
