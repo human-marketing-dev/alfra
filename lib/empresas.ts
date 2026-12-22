@@ -603,7 +603,7 @@ export const RESIDENCIAL_PROPUESTA: Empresa = {
   etapas: undefined,
   producto: {
     antetitulo: "Solución integral",
-    titulo: "ALFRA Integral. | Del terreno a tu casa.",
+    titulo: "Terreno y construcción | en un mismo proyecto.",
     entrada:
       "Reúne la adquisición del terreno, el desarrollo completo de la vivienda y el financiamiento en una sola operación, coordinada por un mismo equipo desde la compra hasta la entrega.",
     incluye: [
