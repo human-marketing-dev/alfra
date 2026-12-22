@@ -22,6 +22,7 @@ export function Servicios({ empresa, fondo }: { empresa: Empresa; fondo: string 
             eyebrow={empresa.serviciosEncabezado.antetitulo}
             title={empresa.serviciosEncabezado.titulo}
             lead={empresa.serviciosEncabezado.entrada}
+            layout={empresa.serviciosEstilo === "celdas" ? "split" : "stack"}
           />
         ) : (
           <SectionHeading
@@ -30,6 +31,19 @@ export function Servicios({ empresa, fondo }: { empresa: Empresa; fondo: string 
           />
         )}
 
+        {empresa.serviciosEstilo === "celdas" ? (
+          <div className={n === 3 ? "hf-cells-3" : "hf-cells-4"} data-reveal-group style={{ marginTop: "var(--gap-block)" }}>
+            {empresa.servicios.map((s, i) => (
+              <div key={s.titulo} className="hf-servicio">
+                <span className="t-label t-accent">{String(i + 1).padStart(2, "0")}</span>
+                <div style={{ display: "flex", flexDirection: "column", gap: "var(--gap-item)" }}>
+                  <h3 className="t-h3">{conCursivas(s.titulo)}</h3>
+                  <p className="t-small">{conCursivas(s.descripcion)}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
         <div className={n === 3 ? "hf-grid-3" : "hf-grid-4"} data-reveal-group style={{ marginTop: "var(--gap-block)" }}>
           {empresa.servicios.map((s, i) => (
             <div
@@ -59,6 +73,7 @@ export function Servicios({ empresa, fondo }: { empresa: Empresa; fondo: string 
             </div>
           ))}
         </div>
+        )}
       </div>
     </section>
   );

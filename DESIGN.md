@@ -70,6 +70,7 @@ Regla: cada pieza existe una sola vez. Si dos cosas cumplen el mismo papel, usan
   - `HeroFoto disposicion="fondo"`: sólo la banda del último CTA, foto detrás con velo negro.
 - **Formulario de contacto** (`components/contacto/Formulario.tsx`): uno solo, en contacto y en el último CTA (`Cierre`) del inicio y de cada unidad. Campos: nombre, correo y mensaje (obligatorios) y teléfono (opcional); sin selector de unidad. La prop `origen` (página o unidad) viaja en la solicitud. Dentro de `.is-dark`, `.hf-panel` recupera los colores de fondo claro.
 - **Header**: transparente sobre el hero (logo y menú en blanco); al hacer scroll pasa a barra blanca. Su botón es el mismo `primary` de todo el sitio.
+- **Servicios en celdas** (`.hf-servicio` dentro de `.hf-cells-4`, `serviciosEstilo: "celdas"`): celdas contiguas, número arriba y texto abajo; en hover la celda se vuelve azul. **Producto** (`Producto`, `.hf-producto`): sección negra con la foto a sangre en media pantalla, texto y botón al lado, y qué incluye en `.hf-cells-4`. Por ahora solo en la vista previa de Residencial.
 - `UnidadCard`: tarjeta de unidad con foto (`completa` / `compacta`).
 
 ## Forma y movimiento

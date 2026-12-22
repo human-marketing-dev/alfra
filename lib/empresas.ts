@@ -90,6 +90,8 @@ export interface Empresa {
    * y «El frente de …, en N capacidades».
    */
   serviciosEncabezado?: { antetitulo: string; titulo: string; entrada?: string };
+  /** «celdas»: servicios en celdas contiguas con hover azul (`.hf-servicio`). */
+  serviciosEstilo?: "celdas";
   /** Audiencia del brief §7 a la que sirve esta empresa. */
   audiencia: { quien: string; busca: string; promesa: string };
   /** Pruebas publicables. Vacío mientras no haya cifras confirmadas. */
@@ -121,6 +123,8 @@ export interface Empresa {
     titulo: string;
     entrada: string;
     incluye: Servicio[];
+    /** Línea corta con todo lo que suma el producto, p. ej. «Terreno + Diseño + …». */
+    formula?: string[];
     accion: string;
     imagen: { src: string; alt: string; posicion?: string };
   };
@@ -562,7 +566,9 @@ export const RESIDENCIAL_PROPUESTA: Empresa = {
   serviciosEncabezado: {
     antetitulo: "Lo que hacemos",
     titulo: "Desarrollo residencial | con control en cada fase.",
+    entrada: "Cuatro servicios que cubren el proyecto completo, del diseño a la entrega de la vivienda.",
   },
+  serviciosEstilo: "celdas",
   servicios: [
     {
       titulo: "Diseño arquitectónico",
@@ -613,6 +619,7 @@ export const RESIDENCIAL_PROPUESTA: Empresa = {
         descripcion: "Un solo contrato y un mismo equipo como interlocutor, hasta la escrituración a tu nombre.",
       },
     ],
+    formula: ["Terreno", "Diseño", "Ingenierías", "Trámites", "Obra", "Financiamiento"],
     accion: "Cotizar ALFRA Integral",
     imagen: {
       src: "/fotos/hero-desarrollo-residencial.webp",
