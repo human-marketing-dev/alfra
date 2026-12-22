@@ -845,22 +845,20 @@ a {
 .hf-cells-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .hf-cells-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 
-/* Servicios en celdas (vista previa de Residencial): número arriba,
-   titular y texto abajo; la celda entera se vuelve azul al pasar el
+/* Servicios en celdas (vista previa de Residencial): icono, titular y
+   texto; la celda entera se vuelve azul al pasar el
    cursor, como los mercados. */
 .hf-servicio {
   background: var(--neutral-0);
   padding: var(--pad-card);
-  min-height: 300px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: var(--gap-stack);
   transition: background var(--dur-base) var(--ease-out);
 }
 .hf-servicio:hover { background: var(--brand-700); }
-.hf-servicio :is(.t-label, .t-h3, .t-small) { transition: color var(--dur-base) var(--ease-out); }
-.hf-servicio:hover :is(.t-label, .t-h3, .t-small) { color: var(--neutral-0); }
+.hf-servicio :is(.t-label, .t-h3, .t-small, svg) { transition: color var(--dur-base) var(--ease-out); }
+.hf-servicio:hover :is(.t-label, .t-h3, .t-small, svg) { color: var(--neutral-0) !important; }
 
 /* Producto con foto a sangre: la foto ocupa media sección hasta el borde
    de la ventana y el texto se alinea con el contenedor. */
@@ -892,7 +890,6 @@ a {
 @media (max-width: 560px) {
   .hf-cells-4:has(> .hf-servicio),
   .hf-cells-4:has(> .hf-producto-celda) { grid-template-columns: minmax(0, 1fr); }
-  .hf-servicio { min-height: 0; }
 }
 
 /* Alianzas: logotipos en gris; recuperan su color al pasar el cursor. */

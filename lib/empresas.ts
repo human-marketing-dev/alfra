@@ -37,6 +37,8 @@ import type { MarcaLogo } from "@/lib/logos";
 export interface Servicio {
   titulo: string;
   descripcion: string;
+  /** Icono de la celda en `serviciosEstilo: "celdas"` (en lugar del número). */
+  icono?: IconName;
 }
 
 /** Un punto del mapa de presencia. */
@@ -571,19 +573,23 @@ export const RESIDENCIAL_PROPUESTA: Empresa = {
   serviciosEstilo: "celdas",
   servicios: [
     {
+      icono: "drafting-compass",
       titulo: "Diseño arquitectónico",
       descripcion: "Partes de una casa base probada y la adaptas a tu estilo, con el precio definido desde el inicio.",
     },
     {
+      icono: "layers",
       titulo: "Ingenierías",
       descripcion: "Estructura e instalaciones resueltas antes de construir, con el costo real de cada material.",
     },
     {
+      icono: "file-check",
       titulo: "Trámites y permisos",
       descripcion:
         "Gestionamos la licencia, tramitamos tu crédito con el banco que más te convenga y escrituramos a tu nombre.",
     },
     {
+      icono: "hard-hat",
       titulo: "Ejecución de obra y entrega llave en mano",
       descripcion: "Construimos tu casa mientras pagas mensualidades y te la entregamos equipada, lista para vivir.",
     },
