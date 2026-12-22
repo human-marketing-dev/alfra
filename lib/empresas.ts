@@ -566,21 +566,20 @@ export const RESIDENCIAL_PROPUESTA: Empresa = {
   // que incluye todo y además el terreno. Fuera: «Casa con terreno»
   // (banner), «Qué resuelve» y «A quién sirve».
   serviciosEncabezado: {
-    antetitulo: "Lo que hacemos",
+    antetitulo: "Nuestros servicios",
     titulo: "Desarrollo residencial | con control en cada fase.",
-    entrada: "Cuatro servicios que cubren el proyecto completo, del diseño a la entrega de la vivienda.",
   },
   serviciosEstilo: "celdas",
   servicios: [
     {
       icono: "drafting-compass",
       titulo: "Diseño arquitectónico",
-      descripcion: "Partes de una casa base probada y la adaptas a tu estilo, con el precio definido desde el inicio.",
+      descripcion: "Proyecto arquitectónico a la medida de cada vivienda: distribución, fachadas y especificaciones, con el presupuesto como punto de partida.",
     },
     {
       icono: "layers",
       titulo: "Ingenierías",
-      descripcion: "Estructura e instalaciones resueltas antes de construir, con el costo real de cada material.",
+      descripcion: "Cálculo estructural e ingenierías hidráulica, sanitaria y eléctrica, resueltas antes de iniciar la obra.",
     },
     {
       icono: "file-check",
@@ -591,7 +590,7 @@ export const RESIDENCIAL_PROPUESTA: Empresa = {
     {
       icono: "hard-hat",
       titulo: "Ejecución de obra y entrega llave en mano",
-      descripcion: "Construimos tu casa mientras pagas mensualidades y te la entregamos equipada, lista para vivir.",
+      descripcion: "Construcción con supervisión y control de calidad en cada fase, y entrega de la vivienda terminada, lista para habitarse.",
     },
   ],
   // 2026-12-21: la tercera cifra queda solo como «N.L.», sin «Nuevo León».
@@ -605,7 +604,7 @@ export const RESIDENCIAL_PROPUESTA: Empresa = {
     antetitulo: "Solución integral",
     titulo: "Terreno y construcción | en un mismo proyecto.",
     entrada:
-      "Reúne la adquisición del terreno, el desarrollo completo de la vivienda y el financiamiento en una sola operación, coordinada por un mismo equipo desde la compra hasta la entrega.",
+      "Integramos la adquisición del terreno, el desarrollo completo de la vivienda y el financiamiento en una sola operación, coordinada por un mismo equipo desde la compra hasta la entrega.",
     incluye: [
       {
         titulo: "Adquisición del terreno",
@@ -626,7 +625,7 @@ export const RESIDENCIAL_PROPUESTA: Empresa = {
       },
     ],
     formula: ["Terreno", "Diseño", "Ingenierías", "Trámites", "Obra", "Financiamiento"],
-    accion: "Cotizar ALFRA Integral",
+    accion: "Solicita información",
     imagen: {
       src: "/fotos/hero-desarrollo-residencial.webp",
       alt: "Casa residencial contemporánea de dos niveles con fachada blanca y piedra gris",

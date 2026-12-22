@@ -23,7 +23,7 @@ export function Servicios({ empresa, fondo }: { empresa: Empresa; fondo: string 
             eyebrow={empresa.serviciosEncabezado.antetitulo}
             title={empresa.serviciosEncabezado.titulo}
             lead={empresa.serviciosEncabezado.entrada}
-            layout={empresa.serviciosEstilo === "celdas" ? "split" : "stack"}
+            layout={empresa.serviciosEstilo === "celdas" && empresa.serviciosEncabezado.entrada ? "split" : "stack"}
           />
         ) : (
           <SectionHeading
