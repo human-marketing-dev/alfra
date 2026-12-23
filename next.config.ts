@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
     return [
       ...REDIRECCIONES.map(([source, destination]) => ({ source, destination, permanent: true })),
       { source: "/empresas/:slug*", destination: "/#unidades", permanent: true },
+      // La vista previa de Residencial se aprobó y pasó a la página real
+      // (2026-12-23); el enlace que ya se compartió lleva ahí.
+      { source: "/vista-previa/residencial", destination: "/unidades/alfra-desarrollo-residencial", permanent: false },
     ];
   },
 };

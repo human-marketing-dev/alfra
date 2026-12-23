@@ -1,5 +1,4 @@
-/* Página de unidad — producto con nombre propio (ALFRA Integral en
-   Residencial). Más peso que los servicios: sección negra con la foto a sangre en
+/* Página de unidad — solución integral (Residencial). Más peso que los servicios: sección negra con la foto a sangre en
    media pantalla, el texto con la suma de lo que incluye y su botón, y
    abajo qué incluye en celdas contiguas. Datos en
    `producto` (`lib/empresas.ts`); sin ellos, no se pinta. */

@@ -117,8 +117,8 @@ export interface Empresa {
     accion?: string;
   };
   /**
-   * Producto con nombre propio que incluye todo (ALFRA Integral). Sección
-   * negra con foto, con más peso que los servicios.
+   * Solución integral que incluye todo (Residencial). Sección negra con
+   * foto, con más peso que los servicios.
    */
   producto?: {
     antetitulo: string;
@@ -368,10 +368,11 @@ export const EMPRESAS: Empresa[] = [
       "Terreno y casa en una sola compra, con un solo proveedor de principio a fin y financiamiento bancario. Recibes tu casa equipada y lista para vivir.",
     // «confirmar» — nombre propio del modelo. Se describe sin nombre.
     modeloReferencia: "Terreno, construcción y financiamiento con un solo proveedor",
+    // La tercera cifra queda solo como «N.L.», sin «Nuevo León» (2026-12-21).
     cifras: [
       { valor: "10", etiqueta: "Años de trayectoria" },
       { valor: "+500", etiqueta: "Casas construidas" },
-      { valor: "N.L.", etiqueta: "Zona de operación", detalle: "Nuevo León" },
+      { valor: "N.L.", etiqueta: "Zona de operación" },
     ],
     argumentoCentral: {
       antetitulo: "Por qué con nosotros",
@@ -383,75 +384,73 @@ export const EMPRESAS: Empresa[] = [
       ],
       accion: "Cotizar tu casa",
     },
-    oferta: {
-      antetitulo: "Casa con terreno",
-      titulo: "Tu casa terminada, | lista para vivir.",
-      entrada:
-        "Terreno y construcción en una sola compra, sobre Carretera Nacional. Eliges los acabados antes de construir y recibes tu casa equipada.",
-      accion: "Solicita información",
-      banner: {
-        producto: "Terreno + Construcción",
-        precio: "$4.9 MDP",
-        ubicacion: "Carretera Nacional",
-        medidas: ["160 m² de terreno", "210 m² de construcción"],
-        incluye: ["Entrega equipada", "Acabados personalizados", "Todo a través de un solo proveedor"],
-        imagen: {
-          src: "/fotos/hero-desarrollo-residencial.webp",
-          alt: "Casa residencial contemporánea de dos niveles con fachada blanca y piedra gris",
-          posicion: "70% 100%",
-        },
-      },
+    // Reestructura aprobada por el usuario el 2026-12-23: cuatro servicios
+    // («servicios», nunca «etapas», sin lenguaje de «contrata») y aparte la
+    // solución integral, sin nombre propio, que suma el terreno y el
+    // financiamiento. Fuera: «Casa con terreno» (banner), «Qué resuelve» y
+    // «A quién sirve».
+    serviciosEncabezado: {
+      antetitulo: "Nuestros servicios",
+      titulo: "Desarrollo residencial | con control en cada fase.",
     },
+    serviciosEstilo: "celdas",
     servicios: [
       {
-        titulo: "Casa base con precio definido",
-        descripcion: "No empiezas de cero: partes de un diseño probado y sabes desde el inicio cuánto vas a pagar.",
+        icono: "drafting-compass",
+        titulo: "Diseño arquitectónico",
+        descripcion: "Proyecto arquitectónico a la medida de cada vivienda: distribución, fachadas y especificaciones, con el presupuesto como punto de partida.",
       },
       {
-        titulo: "A tu estilo, dentro del presupuesto",
-        descripcion:
-          "Eliges sin costo fachada, puertas, muebles de baño, accesorios eléctricos, iluminación y colores. Cualquier otro cambio se cobra solo por la diferencia.",
+        icono: "layers",
+        titulo: "Ingenierías",
+        descripcion: "Cálculo estructural e ingenierías hidráulica, sanitaria y eléctrica, resueltas antes de iniciar la obra.",
       },
       {
-        titulo: "Se decide desde el inicio",
+        icono: "file-check",
+        titulo: "Trámites y permisos",
         descripcion:
-          "En una preventa tradicional, cambiar algo después del contrato se paga completo. Aquí lo decides antes de construir y pagas solo la diferencia.",
+          "Gestionamos la licencia, tramitamos tu crédito con el banco que más te convenga y escrituramos a tu nombre.",
       },
       {
-        titulo: "Experiencia de constructor",
-        descripcion:
-          "Más de 500 casas construidas nos dan el costo real de cada casa, así que cotizamos sin sobrecostos imprevistos.",
+        icono: "hard-hat",
+        titulo: "Ejecución de obra y entrega llave en mano",
+        descripcion: "Construcción con supervisión y control de calidad en cada fase, y entrega de la vivienda terminada, lista para habitarse.",
       },
     ],
-    etapas: {
-      antetitulo: "Cómo trabajamos",
-      titulo: "Cuatro etapas | y un solo responsable.",
-      pasos: [
+    producto: {
+      antetitulo: "Solución integral",
+      titulo: "Terreno y construcción | en un mismo proyecto.",
+      entrada:
+        "Integramos la adquisición del terreno, el desarrollo completo de la vivienda y el financiamiento en una sola operación, coordinada por un mismo equipo desde la compra hasta la entrega.",
+      incluye: [
         {
-          titulo: "Diseño arquitectónico",
-          descripcion: "Partes de una casa base probada y la adaptas a tu estilo, con el precio definido desde el inicio.",
+          titulo: "Adquisición del terreno",
+          descripcion: "Identificamos el terreno adecuado y gestionamos su compra como parte de la misma operación.",
         },
         {
-          titulo: "Ingenierías",
-          descripcion: "Estructura e instalaciones resueltas antes de construir, con el costo real de cada material.",
+          titulo: "Desarrollo integral de la vivienda",
+          descripcion: "Diseño arquitectónico, ingenierías, trámites y permisos, y ejecución de obra con entrega llave en mano.",
         },
         {
-          titulo: "Trámites y permisos",
+          titulo: "Financiamiento bancario",
           descripcion:
-            "Gestionamos la licencia, tramitamos tu crédito con el banco que más te convenga y escrituramos a tu nombre.",
+            "Gestión del crédito hipotecario con la institución más conveniente y pago en mensualidades durante la construcción.",
         },
         {
-          titulo: "Ejecución de obra y entrega llave en mano",
-          descripcion: "Construimos tu casa mientras pagas mensualidades y te la entregamos equipada, lista para vivir.",
+          titulo: "Gestión centralizada",
+          descripcion: "Un solo contrato y un mismo equipo como interlocutor, hasta la escrituración a tu nombre.",
         },
       ],
+      formula: ["Terreno", "Diseño", "Ingenierías", "Trámites", "Obra", "Financiamiento"],
+      accion: "Solicita información",
+      imagen: {
+        src: "/fotos/hero-desarrollo-residencial.webp",
+        alt: "Casa residencial contemporánea de dos niveles con fachada blanca y piedra gris",
+        posicion: "70% 100%",
+      },
     },
-    audiencia: {
-      quien:
-        "Familias establecidas y parejas jóvenes que quieren una casa propia para vivir, con un presupuesto definido y, por lo general, con crédito bancario.",
-      busca: "Certeza de precio, un proceso sencillo y una casa a su estilo sin salirse del presupuesto.",
-      promesa: "Tu terreno y tu casa en una sola compra, | con un solo proveedor y financiamiento bancario.",
-    },
+    // «A quién sirve» fuera de Residencial (2026-12-18): vacío no se pinta.
+    audiencia: { quien: "", busca: "", promesa: "" },
     // Las cifras confirmadas van en `cifras`. «confirmar» — metros
     // construidos y empleos generados.
     pruebas: [],
@@ -551,87 +550,3 @@ export function otrasEmpresas(slug: string): Empresa[] {
   return EMPRESAS.filter((e) => e.slug !== slug);
 }
 
-/**
- * Vista previa de la reestructura de Residencial (2026-12-18), servida en
- * /vista-previa/residencial con noindex y sin enlaces desde el sitio. Si
- * el usuario la aprueba, estos campos reemplazan a los de la unidad y la
- * ruta de vista previa se borra.
- */
-export const RESIDENCIAL_PROPUESTA: Empresa = {
-  ...empresaPorSlug("alfra-desarrollo-residencial")!,
-  oferta: undefined,
-  // 2026-12-21 (tarde), dirección del usuario: ALFRA tiene un alcance de
-  // cuatro servicios («servicios», nunca «etapas», sin lenguaje de
-  // «contrata») y aparte un producto con nombre propio, ALFRA Integral,
-  // que incluye todo y además el terreno. Fuera: «Casa con terreno»
-  // (banner), «Qué resuelve» y «A quién sirve».
-  serviciosEncabezado: {
-    antetitulo: "Nuestros servicios",
-    titulo: "Desarrollo residencial | con control en cada fase.",
-  },
-  serviciosEstilo: "celdas",
-  servicios: [
-    {
-      icono: "drafting-compass",
-      titulo: "Diseño arquitectónico",
-      descripcion: "Proyecto arquitectónico a la medida de cada vivienda: distribución, fachadas y especificaciones, con el presupuesto como punto de partida.",
-    },
-    {
-      icono: "layers",
-      titulo: "Ingenierías",
-      descripcion: "Cálculo estructural e ingenierías hidráulica, sanitaria y eléctrica, resueltas antes de iniciar la obra.",
-    },
-    {
-      icono: "file-check",
-      titulo: "Trámites y permisos",
-      descripcion:
-        "Gestionamos la licencia, tramitamos tu crédito con el banco que más te convenga y escrituramos a tu nombre.",
-    },
-    {
-      icono: "hard-hat",
-      titulo: "Ejecución de obra y entrega llave en mano",
-      descripcion: "Construcción con supervisión y control de calidad en cada fase, y entrega de la vivienda terminada, lista para habitarse.",
-    },
-  ],
-  // 2026-12-21: la tercera cifra queda solo como «N.L.», sin «Nuevo León».
-  cifras: [
-    { valor: "10", etiqueta: "Años de trayectoria" },
-    { valor: "+500", etiqueta: "Casas construidas" },
-    { valor: "N.L.", etiqueta: "Zona de operación" },
-  ],
-  etapas: undefined,
-  producto: {
-    antetitulo: "Solución integral",
-    titulo: "Terreno y construcción | en un mismo proyecto.",
-    entrada:
-      "Integramos la adquisición del terreno, el desarrollo completo de la vivienda y el financiamiento en una sola operación, coordinada por un mismo equipo desde la compra hasta la entrega.",
-    incluye: [
-      {
-        titulo: "Adquisición del terreno",
-        descripcion: "Identificamos el terreno adecuado y gestionamos su compra como parte de la misma operación.",
-      },
-      {
-        titulo: "Desarrollo integral de la vivienda",
-        descripcion: "Diseño arquitectónico, ingenierías, trámites y permisos, y ejecución de obra con entrega llave en mano.",
-      },
-      {
-        titulo: "Financiamiento bancario",
-        descripcion:
-          "Gestión del crédito hipotecario con la institución más conveniente y pago en mensualidades durante la construcción.",
-      },
-      {
-        titulo: "Gestión centralizada",
-        descripcion: "Un solo contrato y un mismo equipo como interlocutor, hasta la escrituración a tu nombre.",
-      },
-    ],
-    formula: ["Terreno", "Diseño", "Ingenierías", "Trámites", "Obra", "Financiamiento"],
-    accion: "Solicita información",
-    imagen: {
-      src: "/fotos/hero-desarrollo-residencial.webp",
-      alt: "Casa residencial contemporánea de dos niveles con fachada blanca y piedra gris",
-      posicion: "70% 100%",
-    },
-  },
-  // «A quién sirve» fuera de Residencial (2026-12-18): vacío no se pinta.
-  audiencia: { quien: "", busca: "", promesa: "" },
-};

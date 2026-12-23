@@ -1,5 +1,5 @@
-/* Cuerpo de la página de unidad, compartido por /unidades/[slug] y por
-   las vistas previas (/vista-previa/*). */
+/* Cuerpo de la página de unidad (/unidades/[slug]). Separado de la ruta
+   para poder montar vistas previas con datos de prueba. */
 import React from "react";
 import type { Empresa } from "@/lib/empresas";
 import { EmpresaHero } from "@/components/empresa/EmpresaHero";
